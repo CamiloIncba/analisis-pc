@@ -56,7 +56,7 @@
         }
       ],
       "quote": {
-        "text": "La tarjeta de video explica entre el 70 % y el 80 % de los FPS. El procesador marca diferencia en 1080p; en 1440p y 4K deja de ser el cuello de botella.",
+        "text": "La tarjeta de video levanta entre el 70 % y el 80 % de los FPS. El procesador marca diferencia en 1080p; en 1440p y 4K deja de ser el cuello de botella.",
         "who": "Con esta regla se ordenaron las tres opciones"
       }
     },
@@ -747,7 +747,7 @@
           "Nada; la placa cubre GPU y SSD de próxima generación."
         ]
       ],
-      "note": "**Orden de actualización recomendado:** primero la tarjeta de video (explica 70 % a 80 % de los FPS), después el procesador, luego RAM y almacenamiento, y al final placa y fuente. Al cambiar de tarjeta conviene revisar el largo máximo del gabinete (todos los elegidos admiten tarjetas de 360 mm o más) y la potencia de la fuente."
+      "note": "**Orden de actualización recomendado:** primero la tarjeta de video (levanta 70 % a 80 % de los FPS), después el procesador, luego RAM y almacenamiento, y al final placa y fuente. Al cambiar de tarjeta conviene revisar el largo máximo del gabinete (todos los elegidos admiten tarjetas de 360 mm o más) y la potencia de la fuente."
     },
     {
       "type": "table",
