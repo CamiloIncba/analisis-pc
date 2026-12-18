@@ -2,9 +2,10 @@
 - "Para tener en cuenta" pasa a ser un parrafo y una fila dentro del Resumen (no una seccion aparte).
 - Los enlaces internos de las galerias abren en la misma pestaña.
 - Cantidades de FPS en verde y columnas numericas de las tablas de rendimiento en verde.
+- Sin logos de marca ni texto de pie.
 Uso: python postbuild.py index.html
 """
-import io, re, sys
+import io, os, re, sys
 
 p = sys.argv[1]
 s = io.open(p, encoding="utf-8").read()
@@ -61,6 +62,15 @@ s = re.sub(r'(<a class="gallery-item" href="#[^"]*") target="_blank" rel="noopen
 # 2b. video embebido: el parrafo [[VIDEO:id]] se reemplaza por un iframe responsivo
 s = re.sub(r'<p[^>]*>\[\[VIDEO:([A-Za-z0-9_-]+)\]\]</p>',
            r'<div class="video-wrap"><iframe src="https://www.youtube-nocookie.com/embed/dvueCoFTkCk" title="World of Warcraft: Forever" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>', s)
+
+# 2c. sin logos de marca ni texto de pie: se quitan de la barra superior, la portada, el indice y el pie
+s = re.sub(r'<img class="(?:topbar|cover|toc)-logo[^>]*>', '', s)
+s = re.sub(r'\s*<div class="toc-brand">\s*</div>', '', s)
+s = re.sub(r'\s*<div class="footer-legal">.*?</div>', '', s, flags=re.S)
+for logo in ("incba-logo-light.png", "incba-logo-dark.png"):
+    ruta = os.path.join(os.path.dirname(os.path.abspath(p)), "assets", logo)
+    if os.path.exists(ruta):
+        os.remove(ruta)
 
 # 3. estilos y script
 if ".fps{" not in s:

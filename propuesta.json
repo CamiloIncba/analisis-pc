@@ -5,11 +5,9 @@
     "variant": "dark",
     "themeToggle": false,
     "noindex": false,
-    "legal": "Análisis preparado por Camilo para Felipe. Precios tomados de las tiendas publicadas en SoloTodo el 18 de diciembre del 2026 (precio oferta, que en varias tiendas corresponde a pago con transferencia). Rendimiento según benchmarks realizados en juegos actuales durante 2025 y 2026. Los precios y el stock cambian a diario; cada componente lleva su enlace para verificar antes de comprar."
+    "legal": ""
   },
   "cover": {
-    "logoLight": "incba-logo-light.png",
-    "logoDark": "incba-logo-dark.png",
     "badge": "PC gaming en Chile 2026",
     "title": "Análisis de Hardware",
     "subtitle": "Cuatro configuraciones con precios reales de tiendas chilenas y con el rendimiento medido en diferentes juegos actuales",
