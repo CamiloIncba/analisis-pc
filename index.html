@@ -138,8 +138,10 @@ html.light {
 
   
   .tip{ cursor:help; }
-  #tip-bubble{ position:fixed; z-index:400; max-width:320px; background:var(--tip-bg,#fafafa); color:var(--tip-fg,#18181b);
-    border-radius:6px; padding:6px 12px; font-family:var(--font-body); font-size:12px; line-height:1.45; font-weight:500;
+  
+  .fx-tip:focus:not(:focus-visible){ outline:none; }
+  #tip-bubble{ position:fixed; z-index:400; max-width:min(320px, calc(100vw - 16px)); background:var(--tip-bg,#fafafa); color:var(--tip-fg,#18181b);
+    border-radius:6px; padding:6px 12px; font-family:var(--font-body); font-size:12px; line-height:1.45; font-weight:500; white-space:pre-line;
     box-shadow:0 4px 16px rgba(0,0,0,.28); opacity:0; transform:scale(.96); transform-origin:bottom center; pointer-events:none;
     transition:opacity .12s ease, transform .12s ease; }
   #tip-bubble.on{ opacity:1; transform:scale(1); }
@@ -149,6 +151,9 @@ html.light {
   
   .section{ padding:90px 24px; background:var(--tone-gray); color:var(--tone-fg); }
   .section.light{ background:var(--tone-light); }
+  
+  .section.light + .section.light, .section.dark + .section.dark,
+  .section:not(.light):not(.dark) + .section:not(.light):not(.dark){ padding-top:24px; }
   .section.dark{ position:relative; overflow:hidden; color:var(--on-dark-strong);
     background:var(--dark-gradient); background-size:400% 400%; }
   .inner{ max-width:1080px; margin:0 auto; position:relative; z-index:2; }
@@ -170,7 +175,8 @@ html.light {
   .center{ text-align:center; } .center .section-tag{ justify-content:center; } .center .section-subtitle{ margin-left:auto; margin-right:auto; }
 
   
-  .grid-2{ display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+  .grid-1{ display:grid; grid-template-columns:1fr; gap:24px; }
+.grid-2{ display:grid; grid-template-columns:1fr 1fr; gap:24px; }
   .grid-3{ display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:22px; }
   .grid-4{ display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:20px; }
   @media(max-width:720px){ .grid-2{ grid-template-columns:1fr; } }
@@ -276,6 +282,13 @@ html.light {
   .module-card.quote .module-box{ border-style:dashed; }
   .module-card.quote.on{ border-color:var(--accent); box-shadow:0 0 0 2px rgba(var(--accent-rgb),.25); }
   .module-card.quote.on .module-box{ background:var(--accent); border-color:var(--accent); border-style:solid; }
+  
+  .modules.fixed .module-card{ cursor:default; }
+  .modules.fixed .module-card:hover{ transform:none; box-shadow:none; }
+  .modules.fixed .module-card.on:hover{ border-color:var(--primary); box-shadow:0 0 0 2px rgba(var(--primary-rgb),.25); }
+  .modules.fixed .module-card:not(.on){ background:transparent; border-style:dashed; }
+  .modules.fixed .module-card:not(.on):hover{ border-color:var(--tone-border); }
+  .modules.fixed .module-card:not(.on) .module-box{ visibility:hidden; }
   .module-body{ display:flex; flex-direction:column; gap:6px; min-width:0; }
   .module-title{ font-family:var(--font-display); font-size:16px; font-weight:700; color:var(--tone-fg); }
   .module-desc{ font-size:13.5px; color:var(--tone-muted); line-height:1.55; }
@@ -361,7 +374,10 @@ html.light {
   .price-breakdown{ list-style:none; text-align:left; margin-top:22px; border-top:1px solid var(--tone-border); padding-top:18px; display:flex; flex-direction:column; gap:8px; font-size:14px; color:var(--tone-muted); }
   .price-breakdown:empty{ display:none; }
   .price-breakdown li{ display:flex; justify-content:space-between; align-items:baseline; gap:12px; } .price-breakdown li b{ color:var(--tone-fg); white-space:nowrap; }
-  .price-breakdown b.amt{ display:grid; grid-template-columns:1ch auto 6ch; gap:.45ch; font-variant-numeric:tabular-nums; }
+  
+  
+  .price-breakdown b.amt{ display:grid; grid-template-columns:1ch auto var(--amt-num,6ch); gap:.45ch; font-variant-numeric:tabular-nums; font-weight:700; }
+  .price-breakdown.sin-signo b.amt{ grid-template-columns:auto var(--amt-num,6ch); }
   .price-breakdown b.amt em{ font-style:normal; } .price-breakdown b.amt .op{ text-align:center; color:var(--tone-muted); } .price-breakdown b.amt .cur{ color:var(--tone-muted); font-weight:600; } .price-breakdown b.amt .num{ text-align:right; }
   .price-breakdown li.total{ border-top:1px dashed var(--tone-border); padding-top:8px; margin-top:4px; font-weight:700; color:var(--tone-fg); }
   .timeline-item.modules-phase .timeline-dot{ border-color:var(--accent); color:var(--accent); }
@@ -382,7 +398,7 @@ html.light {
   .vision-center.has-img{ width:200px; height:200px; background:#FFFFFF; }
   .vision-center-img{ max-width:64%; max-height:80px; object-fit:contain; }
   .vision-center.has-img .vision-center-label{ color:#0F172A; font-size:10px; letter-spacing:.5px; }
-  @media(max-width:820px){ .vision-hub{ flex-direction:column; } .vision-line{ width:2px; height:30px; } }
+  @media(max-width:820px){ .vision-hub{ flex-direction:column; } .vision-line{ width:2px; height:30px; } .vision-hub .vision-spokes{ width:100%; } }
   .vision-bottom{ display:flex; flex-direction:column; align-items:center; margin-top:-6px; }
   .vision-bottom .vision-line.vert{ width:2px; height:44px; background:linear-gradient(180deg,rgba(var(--primary-rgb),.6),rgba(var(--accent-rgb),.3)); }
   .vision-bottom .vision-spokes{ flex:0 0 auto; min-width:0; max-width:none; margin-top:10px; }
@@ -421,11 +437,21 @@ html.light {
   .price-features li .check{ color:var(--accent); font-weight:700; font-size:17px; }
 
   .pay-toggle{ display:flex; justify-content:center; margin-bottom:24px; }
-  .pay-toggle .tg{ display:inline-flex; background:var(--tone-card); border:1px solid var(--tone-border); border-radius:40px; padding:5px; }
+  .pay-toggle .tg{ display:inline-flex; flex-wrap:wrap; justify-content:center; background:var(--tone-card); border:1px solid var(--tone-border); border-radius:40px; padding:5px; }
   .pay-toggle button{ font-family:var(--font-body); font-size:14px; font-weight:600; border:none; background:transparent; color:var(--tone-muted); padding:10px 22px; border-radius:30px; cursor:pointer; transition:all .25s; }
   .pay-toggle button.active{ background:linear-gradient(135deg,var(--primary),var(--primary-light)); color:var(--on-dark-strong); box-shadow:0 4px 14px rgba(var(--primary-rgb),.3); }
   .pay-view{ display:none; animation:fadeIn .4s ease; } .pay-view.active{ display:block; }
   .pay-head{ font-family:var(--font-display); font-size:20px; font-weight:700; text-align:center; margin-bottom:18px; color:var(--tone-fg); }
+  
+  .mod-ref.on{ color:var(--mod-on, #2f855a); }
+  .mod-ref.off{ color:var(--mod-off, #c05656); }
+  html.dark .mod-ref.on, .section.dark .mod-ref.on{ color:var(--mod-on-dark, #6fcf97); }
+  html.dark .mod-ref.off, .section.dark .mod-ref.off{ color:var(--mod-off-dark, #ef8a8a); }
+  table.miles td{ text-align:left; }
+  @media(pointer:coarse){ .fx-tip{ position:relative; } .fx-tip::after{ content:''; position:absolute; inset:-8px -6px; } }
+  .pay-note{ max-width:720px; margin:6px auto 0; font-size:13px; line-height:1.6; color:var(--tone-muted); text-align:center; }
+  
+  table.data.stack td{ vertical-align:top; line-height:1.6; }
   table.miles{ width:100%; max-width:720px; margin:0 auto; border-collapse:separate; border-spacing:0 8px; }
   table.miles th{ text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:1.5px; color:var(--tone-muted); padding:6px 20px; font-weight:600; }
   table.miles td{ background:var(--tone-card); padding:16px 20px; font-size:14.5px; color:var(--tone-muted); border-top:1px solid var(--tone-border); border-bottom:1px solid var(--tone-border); }
@@ -436,16 +462,30 @@ html.light {
     table.data{ font-size:12px; }
     table.data th{ padding:9px 8px; font-size:10px; letter-spacing:.3px; }
     table.data td{ padding:8px; }
-    table.data th, table.data td{ hyphens:auto; }
+    table.data th, table.data td{ hyphens:manual; overflow-wrap:break-word; }
     
     .table-scroll{ overflow-x:auto; -webkit-overflow-scrolling:touch; border-radius:12px; }
     table.data.wide{ min-width:600px; }
     table.miles th{ padding:6px 8px; letter-spacing:.5px; }
     table.miles td{ padding:12px 8px; font-size:13px; }
+    
+    .pay-toggle .tg{ border-radius:18px; }
+    .pay-toggle button{ padding:8px 14px; font-size:13px; }
+    
+    table.data.stack thead{ display:none; }
+    table.data.stack, table.data.stack tbody, table.data.stack tr, table.data.stack td{ display:block; width:100%; }
+    table.data.stack tr{ padding:6px 0; border-bottom:1px solid var(--tone-border); }
+    table.data.stack tr:last-child{ border-bottom:none; }
+    table.data.stack td{ border-bottom:none; padding:6px 12px; }
+    table.data.stack td[data-label]::before{ content:attr(data-label); display:block; margin-bottom:2px; font-size:10px; font-weight:600; letter-spacing:.5px; text-transform:uppercase; color:var(--tone-fg); }
   }
   .m-pct{ font-family:var(--font-display); font-weight:700; color:var(--primary); font-size:18px; }
   .m-amt{ font-family:var(--font-display); font-weight:700; color:var(--tone-fg); font-size:15px; }
-  .fine-print{ margin:36px auto 0; max-width:720px; padding:22px 28px; background:rgba(234,179,8,.08); border:1px solid rgba(234,179,8,.25); border-radius:16px; font-size:13px; color:var(--tone-muted); line-height:1.7; }
+  
+.pay-box{ max-width:720px; margin-left:auto; margin-right:auto; text-align:left; }
+.pay-box p{ margin:0; }
+.pay-box p + p{ margin-top:10px; }
+.fine-print{ margin:36px auto 0; max-width:720px; padding:22px 28px; background:rgba(234,179,8,.08); border:1px solid rgba(234,179,8,.25); border-radius:16px; font-size:13px; color:var(--tone-muted); line-height:1.7; }
   .fine-print-title{ font-weight:700; color:var(--warning); margin-bottom:8px; font-size:12px; text-transform:uppercase; letter-spacing:1px; }
   .fine-print ul{ list-style:none; display:flex; flex-direction:column; gap:6px; }
 
@@ -504,6 +544,8 @@ html.light {
   #progress{ position:fixed; top:0; left:0; height:3px; width:0; z-index:320; background:linear-gradient(90deg,var(--primary),var(--blue),var(--accent)); transition:width .1s linear; }
   .topbar{ position:fixed; top:0; left:0; right:0; height:54px; z-index:290; display:none; align-items:center; justify-content:space-between; padding:0 16px; background:var(--surface); backdrop-filter:blur(10px); border-bottom:1px solid var(--border); }
   .topbar-logo{ height:22px; width:auto; } .topbar-spacer{ width:40px; }
+.topbar-brand{ transition:opacity .3s; }
+.en-portada .topbar-brand{ opacity:0; }
   .menu-btn{ background:transparent; border:1px solid var(--border); color:var(--heading); border-radius:10px; width:40px; height:40px; font-size:18px; cursor:pointer; display:flex; align-items:center; justify-content:center; }
   .doc{ display:grid; grid-template-columns:296px minmax(0,1fr); align-items:start; width:100%; }
   .doc-main{ min-width:0; }
@@ -530,11 +572,17 @@ html.light {
     .topbar{ display:flex; }
     .doc{ grid-template-columns:1fr; }
     .doc .section, .hero{ scroll-margin-top:54px; }
-    .toc{ position:fixed; top:54px; left:0; bottom:0; width:300px; height:auto; z-index:295; transform:translateX(-100%); transition:transform .3s; box-shadow:0 0 40px rgba(0,0,0,.4); }
-    .toc.open{ transform:translateX(0); }
+    .toc{ position:fixed; top:54px; left:0; bottom:0; width:300px; height:auto; z-index:295; transform:translateX(-100%); transition:transform .3s, box-shadow .3s; box-shadow:none; }
+    .toc.open{ transform:translateX(0); box-shadow:0 0 40px rgba(0,0,0,.4); }
     .scrim{ display:block; position:fixed; inset:54px 0 0 0; background:rgba(0,0,0,.5); z-index:294; opacity:0; pointer-events:none; transition:opacity .3s; }
     .scrim.show{ opacity:1; pointer-events:auto; }
     .theme-toggle{ top:62px; }
+  }
+
+  
+  @media(max-width:480px){
+    table.miles th{ padding:6px 4px; letter-spacing:.3px; }
+    table.miles td{ padding:11px 5px; font-size:12.5px; }
   }
 
 </style>
@@ -557,10 +605,10 @@ html.light {
     <img class="cover-logo logo-light" src="assets/incba-logo-light.png" alt="INCBA"><img class="cover-logo logo-dark" src="assets/incba-logo-dark.png" alt="INCBA">
     <div class="cover-badge">PC gaming en Chile 2026</div>
     <h1 class="cover-title">Análisis de Hardware</h1>
-    <p class="cover-subtitle">Una guía para elegir el PC antes de que salga <strong>WoW Forever</strong>: desde el equipo justo para World of Warcraft hasta la mejor máquina 4K que se vende en Chile.</p>
+    <p class="cover-subtitle">Cuatro configuraciones con precios reales de tiendas chilenas y con el rendimiento medido en diferentes juegos actuales</p>
     <div class="cover-divider"></div>
     <div class="cover-meta">
-      <div><div class="cover-meta-label">Precios</div><div class="cover-meta-value">SoloTodo, 11 de octubre de 2026</div></div>
+      <div><div class="cover-meta-label">Precios</div><div class="cover-meta-value">SoloTodo, 18 de diciembre del 2026</div></div>
       <div><div class="cover-meta-label">Rendimiento</div><div class="cover-meta-value">Benchmarks en juegos actuales, 2025 y 2026</div></div>
       <div><div class="cover-meta-label">Preparado por</div><div class="cover-meta-value">Camilo, para Felipe</div></div>
     </div>
@@ -581,16 +629,16 @@ html.light {
       <li><a href="#glosario"><span class="n">03</span> Para leer este análisis</a></li>
       <li><a href="#metodo"><span class="n">04</span> Fuentes</a></li>
       <li><a href="#contexto"><span class="n">05</span> Contexto</a></li>
-      <li><a href="#entrada"><span class="n">06</span> Gama de entrada · $796.050</a></li>
+      <li><a href="#entrada"><span class="n">06</span> Gama de entrada · $942.380</a></li>
       <li><a href="#entrada-fps"><span class="n">07</span> Gama de entrada · rendimiento medido</a></li>
       <li><a href="#entrada-bg3-fps"><span class="n">08</span> Gama de entrada · Baldur's Gate 3</a></li>
-      <li><a href="#media"><span class="n">09</span> Gama media · $1.538.875</a></li>
+      <li><a href="#media"><span class="n">09</span> Gama media · $1.641.640</a></li>
       <li><a href="#media-fps"><span class="n">10</span> Gama media · rendimiento medido</a></li>
       <li><a href="#media-bg3-fps"><span class="n">11</span> Gama media · Baldur's Gate 3</a></li>
-      <li><a href="#alta"><span class="n">12</span> Gama alta · $2.587.560</a></li>
+      <li><a href="#alta"><span class="n">12</span> Gama alta · $2.754.640</a></li>
       <li><a href="#alta-fps"><span class="n">13</span> Gama alta · rendimiento medido</a></li>
       <li><a href="#alta-bg3-fps"><span class="n">14</span> Gama alta · Baldur's Gate 3</a></li>
-      <li><a href="#arte"><span class="n">15</span> Lo más potente que el dinero puede comprar en Chile - Estado del arte · $7.216.865</a></li>
+      <li><a href="#arte"><span class="n">15</span> Lo más potente que el dinero puede comprar en Chile - Estado del arte · $11.371.333</a></li>
       <li><a href="#arte-fps"><span class="n">16</span> Estado del arte · rendimiento medido</a></li>
       <li><a href="#arte-bg3-fps"><span class="n">17</span> Estado del arte · Baldur's Gate 3</a></li>
       <li><a href="#upgrade"><span class="n">18</span> Camino de actualización</a></li>
@@ -611,18 +659,18 @@ html.light {
     <p class="section-subtitle">De menor a mayor rendimiento. Precio de la torre completa en pesos chilenos, sin monitor, teclado, mouse ni Windows; el monitor recomendado va aparte en cada gama.</p>
     <div class="gallery cols-3">
       <a class="gallery-item" href="#entrada"><span class="gallery-img"><img src="assets/gabinete-entrada.jpg" alt="Gabinete Cougar MX110" loading="lazy"></span>
-        <span class="gallery-text"><strong>Gama de entrada · $796.050</strong><span>Para World of Warcraft a más de 60 FPS en 1080p.</span><span class="gallery-cta">Ver detalle ↗</span></span></a>
+        <span class="gallery-text"><strong>Gama de entrada · $942.380</strong><span>Para World of Warcraft a más de 60 FPS en 1080p.</span><span class="gallery-cta">Ver detalle ↗</span></span></a>
       <a class="gallery-item" href="#media"><span class="gallery-img"><img src="assets/gabinete-media.jpg" alt="Gabinete Antec VCX300" loading="lazy"></span>
-        <span class="gallery-text"><strong>Gama media · $1.538.875</strong><span>Juegos AAA actuales a más de 144 FPS en 1080p.</span><span class="gallery-cta">Ver detalle ↗</span></span></a>
+        <span class="gallery-text"><strong>Gama media · $1.641.640</strong><span>Juegos AAA actuales a más de 144 FPS en 1080p.</span><span class="gallery-cta">Ver detalle ↗</span></span></a>
       <a class="gallery-item" href="#alta"><span class="gallery-img"><img src="assets/gabinete-alta.jpg" alt="Gabinete Airflow Roble Artis" loading="lazy"></span>
-        <span class="gallery-text"><strong>Gama alta · $2.587.560</strong><span>Los mismos juegos a más de 144 FPS en 1440p.</span><span class="gallery-cta">Ver detalle ↗</span></span></a>
+        <span class="gallery-text"><strong>Gama alta · $2.754.640</strong><span>Los mismos juegos a más de 144 FPS en 1440p.</span><span class="gallery-cta">Ver detalle ↗</span></span></a>
     </div>
 <div class="section-sub"><h3>Para tener en cuenta</h3><p>Una referencia que ayuda a ubicar las tres gamas: lo máximo que hoy se puede comprar en Chile para jugar.</p></div>
 <div class="gallery cols-2">
       <a class="gallery-item" href="#arte"><span class="gallery-img"><img src="assets/gabinete-arte.jpg" alt="Gabinete Cooler Master Elite 681" loading="lazy"></span>
-        <span class="gallery-text"><strong>Lo más potente que el dinero puede comprar en Chile - Estado del arte · $7.216.865</strong><span>4K con los mejores componentes disponibles: Ryzen 7 9850X3D y GeForce RTX 5090.</span><span class="gallery-cta">Ver detalle ↗</span></span></a>
+        <span class="gallery-text"><strong>Lo más potente que el dinero puede comprar en Chile - Estado del arte · $11.371.333</strong><span>4K con los mejores componentes disponibles: Ryzen 7 9850X3D y GeForce RTX 5090.</span><span class="gallery-cta">Ver detalle ↗</span></span></a>
     </div>
-    <div class="quote">La tarjeta de video es la que hace casi todo el trabajo: de ella salen 7 u 8 de cada 10 cuadros por segundo. El procesador importa cuando se juega en 1080p; en 1440p y 4K ya casi no se nota.<span class="who">Con esta regla se ordenaron las cinco opciones</span></div>
+    <div class="quote">La tarjeta de video es la que hace casi todo el trabajo: de ella salen 7 u 8 de cada 10 cuadros por segundo. El procesador importa cuando se juega en 1080p; en 1440p y 4K ya casi no se nota.<span class="who">Con esta regla se ordenaron las cuatro opciones</span></div>
   
   </div>
 </section>
@@ -649,7 +697,7 @@ html.light {
     <div class="section-tag">Fuentes</div>
     <h2 class="section-title">De dónde salen los precios y los FPS</h2>
     <div class="grid-3">
-      <div class="card"><div class="card-icon">🏷️</div><div class="card-title">Precios: SoloTodo</div><div class="card-desc">Comparador chileno con 317 tiendas. Para cada componente se anota la tienda más barata con stock al 11 de octubre de 2026.</div></div>
+      <div class="card"><div class="card-icon">🏷️</div><div class="card-title">Precios: SoloTodo</div><div class="card-desc">Comparador chileno con 320 tiendas. Para cada componente se anota la tienda más barata con stock al 18 de diciembre del 2026.</div></div>
       <div class="card"><div class="card-icon">📊</div><div class="card-title">Rendimiento: benchmarks</div><div class="card-desc">FPS medidos en juegos actuales con cada tarjeta y procesador, en 1080p, 1440p y 4K, durante 2025 y 2026.</div></div>
       <div class="card"><div class="card-icon">📐</div><div class="card-title">Reglas de armado</div><div class="card-desc">La GPU manda. La placa madre no agrega FPS. 16 GB de RAM alcanzan y se amplían cuando baje el precio. Fuente con margen para cambiar la GPU.</div></div>
     </div>
@@ -659,11 +707,11 @@ html.light {
 <section class="section dark" id="contexto">
   <div class="inner reveal">
     <div class="section-tag">Contexto</div>
-    <h2 class="section-title">Lo que condiciona el mercado chileno en octubre de 2026</h2>
+    <h2 class="section-title">Lo que condiciona el mercado chileno en diciembre del 2026</h2>
     <div class="grid-4">
-      <div class="card"><div class="card-icon">🧠</div><div class="card-title">RAM en crisis</div><div class="card-desc">16 GB DDR5 cuestan $239.995 y 32 GB $499.900. La demanda de memoria para centros de datos de IA disparó el precio.</div></div>
-      <div class="card"><div class="card-icon">🎮</div><div class="card-title">GPU al alza</div><div class="card-desc">La RX 9070 XT pasó de $759.900 en enero a $954.990. La RTX 5090 más barata con tienda confirmada cuesta $4.269.205.</div></div>
-      <div class="card"><div class="card-icon">🏆</div><div class="card-title">Entrada: RX 7600</div><div class="card-desc">Sigue siendo la mejor relación precio/FPS del segmento. La RTX 5050 cuesta $51.000 más y agrega DLSS 4.</div></div>
+      <div class="card"><div class="card-icon">🧠</div><div class="card-title">RAM en crisis</div><div class="card-desc">16 GB DDR5 cuestan $254.990 y un kit de 32 GB parte en $579.900. La demanda de memoria para centros de datos de IA disparó el precio, y siguió subiendo desde octubre.</div></div>
+      <div class="card"><div class="card-icon">🎮</div><div class="card-title">GPU al alza</div><div class="card-desc">La RX 9070 XT pasó de $759.900 en enero a $1.059.900. La RTX 5090 casi se duplicó desde octubre: la más barata con stock cuesta $8.293.728.</div></div>
+      <div class="card"><div class="card-icon">🏆</div><div class="card-title">Entrada: RX 9050</div><div class="card-desc">La RX 7600 subió a $449.900 y quedó en una sola tienda. La RX 9050 rinde a la par en los benchmarks y cuesta $405.710. La RTX 5050 cuesta $118.818 más y agrega DLSS 4.</div></div>
       <div class="card"><div class="card-icon">🔩</div><div class="card-title">Plataformas</div><div class="card-desc">AM4 con DDR4 es la entrada más barata. AM5 tiene actualización de procesador confirmada hasta 2027 o más.</div></div>
     </div>
   </div>
@@ -671,43 +719,47 @@ html.light {
 
 <section class="section light" id="entrada">
   <div class="inner reveal">
-    <div class="section-tag">Gama de entrada · $796.050</div>
+    <div class="section-tag">Gama de entrada · $942.380</div>
     <h2 class="section-title">World of Warcraft a más de 60 FPS en 1080p</h2>
-    <p class="section-subtitle">WoW exige poco de la tarjeta de video y bastante de un núcleo del procesador en ciudades y raids. Ningún benchmark cubre WoW, así que el equipo se dimensionó con juegos más pesados medidos en esta misma plataforma: con Ryzen 5 5500 y RX 7600 en 1080p ultra, Red Dead Redemption 2 promedia 101 FPS, God of War Ragnarok 95 FPS y Battlefield 6 109 FPS. Un juego con el perfil de WoW queda muy por sobre 60 FPS en calidad alta; en raids el límite lo pone el procesador.</p>
+    <p class="section-subtitle">WoW exige poco de la tarjeta de video y bastante de un núcleo del procesador en ciudades y raids. Ningún benchmark cubre WoW, así que el equipo se dimensionó con juegos más pesados medidos en esta misma plataforma: con Ryzen 5 5500 y RX 9050 en 1080p y calidad máxima, Battlefield 6 promedia 114 FPS, Ghost of Tsushima 101 FPS y The Last of Us Part II 95 FPS. Un juego con el perfil de WoW queda muy por sobre 60 FPS en calidad alta; en raids el límite lo pone el procesador.</p>
     <div class="table-scroll"><table class="data wide">
       <thead><tr><th>Componente</th><th>Modelo</th><th>Precio</th><th>Tienda más barata</th></tr></thead>
       <tbody>
-        <tr><td>Procesador</td><td><a href="https://www.solotodo.cl/products/137994">AMD Ryzen 5 5500</a> (6 núcleos, cooler incluido)</td><td>$92.900</td><td>Notebooksya!</td></tr>
-        <tr><td>Placa madre</td><td><a href="https://www.solotodo.cl/products/206282">Gigabyte A520M K V2</a> (AM4, micro ATX)</td><td>$48.900</td><td>DazBog Store / Sandos</td></tr>
-        <tr><td>Memoria</td><td><a href="https://www.solotodo.cl/products/401444">Norvm 16 GB DDR4-3200</a> (1 módulo)</td><td>$104.990</td><td>Tecnomas.cl</td></tr>
-        <tr><td>Tarjeta de video</td><td><a href="https://www.solotodo.cl/products/270835">ASUS Dual Radeon RX 7600 EVO OC 8 GB</a></td><td>$318.900</td><td>Sandos</td></tr>
-        <tr><td>SSD</td><td><a href="https://www.solotodo.cl/products/253373">Kingston NV3 1 TB NVMe PCIe 4.0</a></td><td>$151.490</td><td>Notebooksya! / Xtreme Components</td></tr>
-        <tr><td>Fuente</td><td><a href="https://www.solotodo.cl/products/394047">MSI MAG 650GN II 650 W 80 Plus Gold</a></td><td>$45.900</td><td>PC Express</td></tr>
-        <tr><td>Gabinete</td><td><a href="https://www.solotodo.cl/products/277562">Cougar MX110 RGB</a> (vidrio templado)</td><td>$32.970</td><td>MyShop</td></tr>
-        <tr><td><strong>Total torre</strong></td><td></td><td><strong>$796.050</strong></td><td></td></tr>
-        <tr><td>Monitor (aparte)</td><td><a href="https://www.solotodo.cl/products/402413">Gigabyte GS24F14A 24&quot; 1080p 175 Hz IPS</a>; para competitivo, <a href="https://www.solotodo.cl/products/378751">Gigabyte GS25F2A 25&quot; 240 Hz</a> a $92.900</td><td>$79.900</td><td>PC Express</td></tr>
+        <tr><td>Procesador</td><td><a href="https://www.solotodo.cl/products/137994">AMD Ryzen 5 5500</a> (6 núcleos, cooler incluido)</td><td>$115.900</td><td>Infor-Ingen</td></tr>
+        <tr><td>Placa madre</td><td><a href="https://www.solotodo.cl/products/206282">Gigabyte A520M K V2</a> (AM4, micro ATX)</td><td>$51.990</td><td>DazBog Store</td></tr>
+        <tr><td>Memoria</td><td><a href="https://www.solotodo.cl/products/399090">Norvm 16 GB DDR4-3200</a> (1 módulo)</td><td>$129.500</td><td>MyShop</td></tr>
+        <tr><td>Tarjeta de video</td><td><a href="https://www.solotodo.cl/products/421738">ASUS Dual Radeon RX 9050 OC 8 GB</a></td><td>$405.710</td><td>NotebookStore</td></tr>
+        <tr><td>SSD</td><td><a href="https://www.solotodo.cl/products/253373">Kingston NV3 1 TB NVMe PCIe 4.0</a></td><td>$146.300</td><td>Nuevatec</td></tr>
+        <tr><td>Fuente</td><td><a href="https://www.solotodo.cl/products/280436">Thermalright TR-KG650 650 W 80 Plus Gold</a></td><td>$54.990</td><td>MegaBytes</td></tr>
+        <tr><td>Gabinete</td><td><a href="https://www.solotodo.cl/products/277562">Cougar MX110 RGB</a> (vidrio templado)</td><td>$37.990</td><td>Valrod</td></tr>
+        <tr><td><strong>Total torre</strong></td><td></td><td><strong>$942.380</strong></td><td></td></tr>
+        <tr><td>Monitor (aparte)</td><td><a href="https://www.solotodo.cl/products/394579">LG UltraGear 25G523B 25&quot; 1080p 200 Hz IPS</a>; para competitivo, <a href="https://www.solotodo.cl/products/378751">Gigabyte GS25F2A 25&quot; 240 Hz</a> a $103.900</td><td>$92.990</td><td>Tecnomas.cl</td></tr>
       </tbody>
     </table></div>
-    <div class="box info"><strong>Alternativas.</strong> Nvidia: <a href="https://www.solotodo.cl/products/359999">Gigabyte RTX 5050 Windforce OC 8 GB</a> a $369.990, total $847.140, con DLSS 4 multiframe. Sin tarjeta de video y con plataforma AM5: Ryzen 5 8500G ($134.990) + ASUS Prime A620M-K ($69.900) + 16 GB DDR5-4800 ($228.990), total $664.240; sus gráficos integrados mueven Counter Strike 2 sobre 100 FPS y Battlefield 6 a 50 FPS en baja, y después reciben cualquier GPU y cualquier Ryzen 7000/9000. Intel: Core i5-12400F ($164.800) + ASUS Prime H610M-K ($59.900), $82.900 más que la base AM4 con mejor margen de procesador.</div>
+    <div class="box info"><strong>Alternativas.</strong> Nvidia: <a href="https://www.solotodo.cl/products/381036">Gigabyte RTX 5050 Windforce OC V2 8 GB</a> a $524.528, total $1.061.198, con DLSS 4 multiframe. Sin tarjeta de video y con plataforma AM5: Ryzen 5 8500G ($139.900) + ASUS Prime A620M-K ($71.900) + 16 GB DDR5-5600 ($254.990), total $706.070; sus gráficos integrados mueven Counter Strike 2 sobre 100 FPS y Battlefield 6 a 50 FPS en baja, y después reciben cualquier GPU y cualquier Ryzen 7000/9000. Intel: Core i5-12400F ($150.437) + ASUS Prime H610M-K ($53.990), $36.537 más que la base AM4 con mejor margen de procesador.</div>
   </div>
 </section>
 
 <section class="section" id="entrada-fps">
   <div class="inner reveal">
     <div class="section-tag">Gama de entrada · rendimiento medido</div>
-    <h2 class="section-title">Benchmarks con Ryzen 5 5500 y RX 7600</h2>
-    <p class="section-subtitle">1080p, calidad ultra, FSR calidad con generación de frames y trazado de rayos activo. FPS promedio y 1 % low (los peores momentos).</p>
-    <div class="table-scroll"><table class="data wide">
-      <thead><tr><th>Juego</th><th>FPS promedio</th><th>1 % low</th><th>Benchmark</th></tr></thead>
+    <h2 class="section-title">Benchmarks con Ryzen 5 5500 y RX 9050</h2>
+    <p class="section-subtitle">1080p, calidad máxima, FSR calidad con generación de frames y trazado de rayos activo. FPS promedio y 1 % low (los peores momentos). Las dos últimas filas se midieron con la RX 7600, que rinde a la par de la RX 9050 en el resto de las pruebas.</p>
+    <div class="table-scroll"><table class="data">
+      <thead><tr><th>Juego</th><th>FPS promedio</th><th>1 % low</th></tr></thead>
       <tbody>
-        <tr><td>Red Dead Redemption 2 (FSR, sin FG)</td><td>101</td><td>74</td><td>Armado de entrada 2025</td></tr>
-        <tr><td>Battlefield 6</td><td>109</td><td>65</td><td>Armado de entrada 2026</td></tr>
-        <tr><td>God of War Ragnarok</td><td>95</td><td>76</td><td>Armado de entrada 2025</td></tr>
-        <tr><td>The Last of Us Part II</td><td>92</td><td>77</td><td>Armado de entrada 2026</td></tr>
-        <tr><td>Doom The Dark Ages</td><td>101</td><td>76</td><td>Armado de entrada 2026</td></tr>
-        <tr><td>Counter Strike 2 (alta)</td><td>201</td><td>110</td><td>Armado de entrada 2026</td></tr>
-        <tr><td>Valorant (alta)</td><td>335</td><td>112</td><td>Armado de entrada 2026</td></tr>
-        <tr><td>Spider-Man 2 con RT</td><td>33 (71 sin RT)</td><td>26</td><td>Armado de entrada 2026</td></tr>
+        <tr><td>Battlefield 6</td><td>114</td><td>57</td></tr>
+        <tr><td>Ghost of Tsushima</td><td>101</td><td>77</td></tr>
+        <tr><td>The Last of Us Part II</td><td>95</td><td>71</td></tr>
+        <tr><td>Doom The Dark Ages</td><td>97</td><td>79</td></tr>
+        <tr><td>Resident Evil Requiem</td><td>88</td><td>61</td></tr>
+        <tr><td>Marvel Rivals (alta)</td><td>137</td><td>76</td></tr>
+        <tr><td>Overwatch 2 (alta)</td><td>170</td><td>111</td></tr>
+        <tr><td>Counter Strike 2 (alta)</td><td>207</td><td>112</td></tr>
+        <tr><td>Valorant (alta)</td><td>322</td><td>115</td></tr>
+        <tr><td>Spider-Man 2 con RT</td><td>45 (67 sin RT)</td><td>38</td></tr>
+        <tr><td>Red Dead Redemption 2 (con RX 7600, FSR, sin FG)</td><td>101</td><td>74</td></tr>
+        <tr><td>God of War Ragnarok (con RX 7600)</td><td>95</td><td>76</td></tr>
       </tbody>
     </table></div>
   </div>
@@ -721,7 +773,7 @@ html.light {
     <div class="table-scroll"><table class="data">
       <thead><tr><th>Situación</th><th>FPS esperados</th><th>Origen del dato</th></tr></thead>
       <tbody>
-        <tr><td>Actos 1 y 2 (mundo abierto, manda la GPU)</td><td>65 a 100 FPS</td><td>Estimado; la RX 7600 medida en reseñas da cerca de 68 FPS en 1440p ultra, por eso en 1080p sube</td></tr>
+        <tr><td>Actos 1 y 2 (mundo abierto, manda la GPU)</td><td>65 a 100 FPS</td><td>Estimado; la RX 7600, que rinde a la par de la RX 9050 en los benchmarks de esta página, da cerca de 68 FPS en 1440p ultra en reseñas, por eso en 1080p sube</td></tr>
         <tr><td>Acto 3 (ciudad, manda el procesador)</td><td>60 a 75 FPS, con 1 % low bajo 60 FPS</td><td>Reseñas: los Ryzen 5000 sin 3D V-Cache no sostienen los 1 % low sobre 60 FPS en la ciudad, y el 5500 es el más lento de esa familia</td></tr>
         <tr><td>60 FPS estables</td><td>Sí en los actos 1 y 2; justo en el acto 3</td><td></td></tr>
         <tr><td>144 FPS</td><td>No</td><td></td></tr>
@@ -732,25 +784,25 @@ html.light {
 
 <section class="section light" id="media">
   <div class="inner reveal">
-    <div class="section-tag">Gama media · $1.538.875</div>
+    <div class="section-tag">Gama media · $1.641.640</div>
     <h2 class="section-title">Juegos AAA a más de 144 FPS en 1080p</h2>
     <p class="section-subtitle">Para sostener 144 FPS en Battlefield 6 o Red Dead Redemption 2 en 1080p con calidad alta o ultra hace falta una tarjeta de la clase RX 9070 GRE y un procesador AM5 actual. La RX 9060 XT de 8 GB, un escalón más abajo, llega a 172 FPS en Doom The Dark Ages y 231 FPS en Delta Force, pero cae a 91 FPS en Expedition 33 y 52 FPS en Spider-Man 2 por falta de memoria de video. Baldur's Gate 3 depende del procesador en su acto final, por eso un Ryzen 7000 de 5,3 GHz. GTA 6 aún no tiene versión de PC ni requisitos publicados; el socket AM5 y la fuente de 750 W dejan margen para absorberlo.</p>
     <div class="table-scroll"><table class="data wide">
       <thead><tr><th>Componente</th><th>Modelo</th><th>Precio</th><th>Tienda más barata</th></tr></thead>
       <tbody>
-        <tr><td>Procesador</td><td><a href="https://www.solotodo.cl/products/151869">AMD Ryzen 5 7600X</a> (6 núcleos, 5,3 GHz, sin cooler)</td><td>$179.990</td><td>Xtreme Components</td></tr>
-        <tr><td>Cooler</td><td><a href="https://www.solotodo.cl/products/145133">Deepcool AK620</a> (doble torre, 2 ventiladores de 120 mm, 160 mm de alto)</td><td>$59.990</td><td>DazBog Store</td></tr>
-        <tr><td>Placa madre</td><td><a href="https://www.solotodo.cl/products/356069">MSI B840M Gaming WiFi 6E</a> (AM5, micro ATX, 2 M.2)</td><td>$109.440</td><td>Winpy</td></tr>
-        <tr><td>Memoria</td><td><a href="https://www.solotodo.cl/products/252385">Kingston 16 GB DDR5-5600</a> (1 módulo)</td><td>$239.995</td><td>SP Digital</td></tr>
-        <tr><td>Tarjeta de video</td><td><a href="https://www.solotodo.cl/products/406331">Gigabyte Radeon RX 9070 GRE Gaming OC 12 GB</a></td><td>$689.990</td><td>DazBog Store / Progaming</td></tr>
-        <tr><td>SSD</td><td><a href="https://www.solotodo.cl/products/253373">Kingston NV3 1 TB NVMe PCIe 4.0</a></td><td>$151.490</td><td>Notebooksya! / Xtreme Components</td></tr>
-        <tr><td>Fuente</td><td><a href="https://www.solotodo.cl/products/358155">be quiet! Pure Power 12 750 W 80 Plus Gold</a></td><td>$62.990</td><td>Dust2</td></tr>
+        <tr><td>Procesador</td><td><a href="https://www.solotodo.cl/products/151869">AMD Ryzen 5 7600X</a> (6 núcleos, 5,3 GHz, sin cooler)</td><td>$199.990</td><td>Tecnomas.cl</td></tr>
+        <tr><td>Cooler</td><td><a href="https://www.solotodo.cl/products/426359">Thermalright Peerless Assassin 120</a> (doble torre, 2 ventiladores de 120 mm)</td><td>$35.990</td><td>MegaDrive</td></tr>
+        <tr><td>Placa madre</td><td><a href="https://www.solotodo.cl/products/356069">MSI B840M Gaming WiFi 6E</a> (AM5, micro ATX, 2 M.2)</td><td>$134.400</td><td>Sandos</td></tr>
+        <tr><td>Memoria</td><td><a href="https://www.solotodo.cl/products/353430">Hiksemi Armor 16 GB DDR5-5600</a> (1 módulo)</td><td>$254.990</td><td>SIPO</td></tr>
+        <tr><td>Tarjeta de video</td><td><a href="https://www.solotodo.cl/products/406331">Gigabyte Radeon RX 9070 GRE Gaming OC 12 GB</a></td><td>$759.990</td><td>PC Factory</td></tr>
+        <tr><td>SSD</td><td><a href="https://www.solotodo.cl/products/253373">Kingston NV3 1 TB NVMe PCIe 4.0</a></td><td>$146.300</td><td>Nuevatec</td></tr>
+        <tr><td>Fuente</td><td><a href="https://www.solotodo.cl/products/396771">XPG Kyber II 750 W 80 Plus Gold</a></td><td>$64.990</td><td>Dust2 / MyShop</td></tr>
         <tr><td>Gabinete</td><td><a href="https://www.solotodo.cl/products/365008">Antec VCX300 ARGB</a> (3 ventiladores, vidrio)</td><td>$44.990</td><td>PC Factory</td></tr>
-        <tr><td><strong>Total torre</strong></td><td></td><td><strong>$1.538.875</strong></td><td></td></tr>
-        <tr><td>Monitor (aparte)</td><td><a href="https://www.solotodo.cl/products/378751">Gigabyte GS25F2A 25&quot; 1080p 240 Hz IPS</a>; en 27&quot;, <a href="https://www.solotodo.cl/products/366907">Xiaomi G27i 2026 165 Hz</a> a $114.990</td><td>$92.900</td><td>Sandos</td></tr>
+        <tr><td><strong>Total torre</strong></td><td></td><td><strong>$1.641.640</strong></td><td></td></tr>
+        <tr><td>Monitor (aparte)</td><td><a href="https://www.solotodo.cl/products/378751">Gigabyte GS25F2A 25&quot; 1080p 240 Hz IPS</a>; en 27&quot;, <a href="https://www.solotodo.cl/products/366907">Xiaomi G27i 2026 165 Hz</a> a $98.990</td><td>$103.900</td><td>MegaBytes</td></tr>
       </tbody>
     </table></div>
-    <div class="box info"><strong>Alternativas.</strong> Nvidia: <a href="https://www.solotodo.cl/products/273016">Gigabyte RTX 5070 Eagle OC 12 GB</a> a $899.990, total $1.748.875, con DLSS 4 multiframe x4 y mejor path tracing. Más barata: <a href="https://www.solotodo.cl/products/355722">ASUS Dual RX 9060 XT 16 GB</a> a $549.990, total $1.398.875, cerca de 20 % menos que la GRE pero con 16 GB de memoria de video. El AK620 es un cooler de doble torre: mantiene al 7600X silencioso y sirve igual para un 7800X3D o un 9850X3D si después se cambia el procesador.</div>
+    <div class="box info"><strong>Alternativas.</strong> Nvidia: <a href="https://www.solotodo.cl/products/278072">ASUS Dual RTX 5070 OC 12 GB</a> a $1.049.990, total $1.931.640, con DLSS 4 multiframe x4 y mejor path tracing. Un escalón más arriba en AMD: <a href="https://www.solotodo.cl/products/270071">ASRock RX 9070 Challenger 16 GB</a> a $899.900, total $1.781.550, cerca de 20 % más potente que la GRE y con 16 GB de memoria de video. Más barata: <a href="https://www.solotodo.cl/products/355722">ASUS Dual RX 9060 XT 16 GB</a> a $734.507, total $1.616.157; rinde cerca de 20 % menos que la GRE y la diferencia de precio bajó a $25.483, por lo que hoy conviene la GRE. El Peerless Assassin 120 es un cooler de doble torre: mantiene al 7600X silencioso y sirve igual para un 7800X3D o un 9850X3D si después se cambia el procesador.</div>
   </div>
 </section>
 
@@ -795,25 +847,25 @@ html.light {
 
 <section class="section light" id="alta">
   <div class="inner reveal">
-    <div class="section-tag">Gama alta · $2.587.560</div>
+    <div class="section-tag">Gama alta · $2.754.640</div>
     <h2 class="section-title">Juegos AAA a más de 144 FPS en 1440p</h2>
     <p class="section-subtitle">Este objetivo se midió directamente con la RX 9070 XT y un Ryzen 5 7600: 270 FPS en Battlefield 6, 242 FPS en God of War Ragnarok, 244 FPS en The Last of Us Part II y 201 FPS en Horizon Forbidden West, todo en 1440p ultra con FSR y generación de frames. Red Dead Redemption 2 queda en 123 FPS en ultra (no tiene generación de frames) y supera los 144 FPS en calidad alta. Los únicos títulos bajo 100 FPS son los que usan path tracing, que ninguna tarjeta por debajo de la RTX 5080 mueve a 144 FPS. El Ryzen 7 7800X3D mejora los mínimos y hace que Baldur's Gate 3 y los competitivos escalen a 144 FPS en todo momento.</p>
     <div class="table-scroll"><table class="data wide">
       <thead><tr><th>Componente</th><th>Modelo</th><th>Precio</th><th>Tienda más barata</th></tr></thead>
       <tbody>
-        <tr><td>Procesador</td><td><a href="https://www.solotodo.cl/products/200671">AMD Ryzen 7 7800X3D</a> (8 núcleos, 96 MB L3)</td><td>$429.990</td><td>Xtreme Components</td></tr>
-        <tr><td>Cooler</td><td><a href="https://www.solotodo.cl/products/155066">Deepcool AK400</a> (torre 120 mm)</td><td>$37.990</td><td>DazBog Store</td></tr>
-        <tr><td>Placa madre</td><td><a href="https://www.solotodo.cl/products/256193">ASRock X870 Pro RS</a> (AM5, ATX, PCIe 5.0, USB4)</td><td>$237.900</td><td>Nice One</td></tr>
-        <tr><td>Memoria</td><td><a href="https://www.solotodo.cl/products/149227">Corsair Vengeance RGB 32 GB (2 x 16) DDR5-5200</a></td><td>$499.900</td><td>Natcom</td></tr>
-        <tr><td>Tarjeta de video</td><td><a href="https://www.solotodo.cl/products/276343">ASUS Prime Radeon RX 9070 XT OC 16 GB</a></td><td>$954.990</td><td>PC Factory</td></tr>
-        <tr><td>SSD</td><td><a href="https://www.solotodo.cl/products/279707">Kingston NV3 2 TB NVMe PCIe 4.0</a></td><td>$266.990</td><td>Tecnomas.cl</td></tr>
-        <tr><td>Fuente</td><td><a href="https://www.solotodo.cl/products/394045">MSI MAG A850GN PCIE5 850 W 80 Plus Gold</a></td><td>$69.900</td><td>PC Express</td></tr>
+        <tr><td>Procesador</td><td><a href="https://www.solotodo.cl/products/200671">AMD Ryzen 7 7800X3D</a> (8 núcleos, 96 MB L3)</td><td>$434.990</td><td>Xtreme Components</td></tr>
+        <tr><td>Cooler</td><td><a href="https://www.solotodo.cl/products/426359">Thermalright Peerless Assassin 120</a> (doble torre, 2 ventiladores de 120 mm)</td><td>$35.990</td><td>MegaDrive</td></tr>
+        <tr><td>Placa madre</td><td><a href="https://www.solotodo.cl/products/256193">ASRock X870 Pro RS</a> (AM5, ATX, PCIe 5.0, USB4)</td><td>$238.900</td><td>Infor-Ingen</td></tr>
+        <tr><td>Memoria</td><td>2 x <a href="https://www.solotodo.cl/products/353430">Hiksemi Armor 16 GB DDR5-5600</a> (dos módulos iguales, 32 GB en doble canal)</td><td>$509.980</td><td>SIPO</td></tr>
+        <tr><td>Tarjeta de video</td><td><a href="https://www.solotodo.cl/products/272946">ASRock Radeon RX 9070 XT Steel Legend 16 GB</a></td><td>$1.059.900</td><td>MegaDrive / Infor-Ingen</td></tr>
+        <tr><td>SSD</td><td><a href="https://www.solotodo.cl/products/253374">Kingston NV3 2 TB NVMe PCIe 4.0</a></td><td>$309.990</td><td>Cintegral</td></tr>
+        <tr><td>Fuente</td><td><a href="https://www.solotodo.cl/products/394045">MSI MAG A850GN PCIE5 850 W 80 Plus Gold</a></td><td>$74.990</td><td>OPC Store</td></tr>
         <tr><td>Gabinete</td><td><a href="https://www.solotodo.cl/products/367704">Airflow Roble Artis Black/Wood</a> (4 ventiladores, USB-C)</td><td>$89.900</td><td>Nice One</td></tr>
-        <tr><td><strong>Total torre</strong></td><td></td><td><strong>$2.587.560</strong></td><td></td></tr>
-        <tr><td>Monitor (aparte)</td><td><a href="https://www.solotodo.cl/products/367652">Samsung Odyssey G5 G53F 27&quot; 1440p 200 Hz IPS</a>; opción OLED, <a href="https://www.solotodo.cl/products/378752">Gigabyte MO27Q28G 27&quot; 280 Hz Tandem WOLED</a> a $549.900</td><td>$144.990</td><td>Tecnomas.cl</td></tr>
+        <tr><td><strong>Total torre</strong></td><td></td><td><strong>$2.754.640</strong></td><td></td></tr>
+        <tr><td>Monitor (aparte)</td><td><a href="https://www.solotodo.cl/products/381351">LG UltraGear 27G610A 27&quot; 1440p 200 Hz IPS</a>; opción OLED, <a href="https://www.solotodo.cl/products/398123">Samsung Odyssey OLED G6 G61SH 27&quot; 240 Hz</a> a $409.574</td><td>$159.800</td><td>MegaBytes</td></tr>
       </tbody>
     </table></div>
-    <div class="box info"><strong>Alternativas.</strong> Nvidia: <a href="https://www.solotodo.cl/products/269489">Gigabyte RTX 5070 Ti Windforce OC SFF 16 GB</a> a $1.163.990, total $2.796.560; con DLSS 4 y multiframe x4 entrega 280 FPS en Doom The Dark Ages con full RT y 400 FPS en The Finals, la opción si se quiere path tracing a 144 FPS. Procesador más barato: Ryzen 7 9700X ($329.990), $100.000 menos. Con un solo módulo de 16 GB DDR5-5600 el total baja a $2.327.655 y se completa después.</div>
+    <div class="box info"><strong>Alternativas.</strong> Nvidia: <a href="https://www.solotodo.cl/products/266750">ASUS Prime RTX 5070 Ti OC 16 GB</a> a $1.499.990, total $3.194.730; con DLSS 4 y multiframe x4 entrega 280 FPS en Doom The Dark Ages con full RT y 400 FPS en The Finals, la opción si se quiere path tracing a 144 FPS. Procesador más barato: el mismo 7800X3D en versión tray (sin caja) a $339.970, o Ryzen 7 9700X a $354.990. La memoria son dos módulos iguales de 16 GB, que hoy cuestan menos que cualquier kit de 32 GB (el más barato, Corsair Dominator Platinum RGB DDR5-5200, está a $579.900). Con un solo módulo el total baja a $2.499.650 y se completa después.</div>
   </div>
 </section>
 
@@ -860,25 +912,25 @@ html.light {
 
 <section class="section light" id="arte">
   <div class="inner reveal">
-    <div class="section-tag">Lo más potente que el dinero puede comprar en Chile - Estado del arte · $7.216.865</div>
+    <div class="section-tag">Lo más potente que el dinero puede comprar en Chile - Estado del arte · $11.371.333</div>
     <h2 class="section-title">4K con lo mejor que se vende en Chile</h2>
     <p class="section-subtitle">La única tarjeta que promedia sobre 144 FPS en 4K es la RTX 5090: 151 FPS de media en 15 juegos, frente a 112 FPS de la RTX 4090 y 101 FPS de la RTX 5080. En Cyberpunk 4K con RT ultra da 80 FPS y con DLSS 4 multiframe supera los 200 FPS. El Ryzen 7 9850X3D es hoy el procesador más rápido para juegos en todos los benchmarks; a 4K la diferencia con un 7800X3D es de 2 % a 6 %, pero en esta gama el objetivo es tener los mejores mínimos. La memoria va a 48 GB DDR5-6000, el punto óptimo de AM5, y el almacenamiento a 4 TB PCIe 5.0.</p>
     <div class="table-scroll"><table class="data wide">
       <thead><tr><th>Componente</th><th>Modelo</th><th>Precio</th><th>Tienda más barata</th></tr></thead>
       <tbody>
-        <tr><td>Procesador</td><td><a href="https://www.solotodo.cl/products/382839">AMD Ryzen 7 9850X3D</a> (8 núcleos, 3D V-Cache 2ª gen.)</td><td>$549.900</td><td>Sandos</td></tr>
-        <tr><td>Cooler</td><td><a href="https://www.solotodo.cl/products/280233">Thermalright Frozen Magic 360 Digital ARGB V2</a> (líquida 360)</td><td>$71.990</td><td>TYT Gamer Chile</td></tr>
-        <tr><td>Placa madre</td><td><a href="https://www.solotodo.cl/products/256222">Gigabyte X870E AORUS Elite WiFi 7</a> (AM5, ATX, PCIe 5.0, USB4)</td><td>$349.990</td><td>MegaBytes / MegaDrive</td></tr>
-        <tr><td>Memoria</td><td><a href="https://www.solotodo.cl/products/382889">Corsair Vengeance 48 GB (2 x 24) DDR5-6000 CL36</a></td><td>$799.990</td><td>MyShop</td></tr>
-        <tr><td>Tarjeta de video</td><td><a href="https://www.solotodo.cl/products/395177">Gigabyte AORUS GeForce RTX 5090 Stealth Ice 32 GB</a></td><td>$4.269.205</td><td>Invasión Gamer (SoloTodo referencia $4.035.110)</td></tr>
-        <tr><td>SSD</td><td><a href="https://www.solotodo.cl/products/273935">Kingston FURY Renegade G5 4 TB PCIe 5.0</a></td><td>$944.900</td><td>Centrale</td></tr>
-        <tr><td>Fuente</td><td><a href="https://www.solotodo.cl/products/385343">be quiet! Pure Power 13 M 1200 W 80 Plus Gold, ATX 3.1</a></td><td>$155.900</td><td>Sandos</td></tr>
+        <tr><td>Procesador</td><td><a href="https://www.solotodo.cl/products/382839">AMD Ryzen 7 9850X3D</a> (8 núcleos, 3D V-Cache 2ª gen.)</td><td>$584.155</td><td>Nuevatec</td></tr>
+        <tr><td>Cooler</td><td><a href="https://www.solotodo.cl/products/432760">Thermalright Frozen Prism 360 Black</a> (líquida 360)</td><td>$71.990</td><td>MegaBytes</td></tr>
+        <tr><td>Placa madre</td><td><a href="https://www.solotodo.cl/products/256222">Gigabyte X870E AORUS Elite WiFi 7</a> (AM5, ATX, PCIe 5.0, USB4)</td><td>$349.990</td><td>MegaBytes</td></tr>
+        <tr><td>Memoria</td><td><a href="https://www.solotodo.cl/products/382889">Corsair Vengeance 48 GB (2 x 24) DDR5-6000 CL36</a></td><td>$899.500</td><td>MyShop</td></tr>
+        <tr><td>Tarjeta de video</td><td><a href="https://www.solotodo.cl/products/273551">Gigabyte GeForce RTX 5090 Windforce OC 32 GB</a></td><td>$8.293.728</td><td>Winpy</td></tr>
+        <tr><td>SSD</td><td><a href="https://www.solotodo.cl/products/273935">Kingston FURY Renegade G5 4 TB PCIe 5.0</a></td><td>$908.990</td><td>MyShop</td></tr>
+        <tr><td>Fuente</td><td><a href="https://www.solotodo.cl/products/403641">MSI MAG A1200PLS PCIE5 1200 W 80 Plus Platinum</a></td><td>$187.990</td><td>UG Store / Tecnomas.cl</td></tr>
         <tr><td>Gabinete</td><td><a href="https://www.solotodo.cl/products/360214">Cooler Master Elite 681 Black</a> (ATX, 4 ventiladores ARGB, vidrio templado, GPU hasta 410 mm)</td><td>$74.990</td><td>PC Factory</td></tr>
-        <tr><td><strong>Total torre</strong></td><td></td><td><strong>$7.216.865</strong></td><td></td></tr>
-        <tr><td>Monitor (aparte)</td><td><a href="https://www.solotodo.cl/products/276535">Samsung Odyssey OLED G8 G81SF 32&quot; 4K 240 Hz</a>; opción IPS <a href="https://www.solotodo.cl/products/407322">MSI MAG 321UPD 32&quot; 4K 144 Hz</a> a $408.990</td><td>$899.990</td><td>Falabella, Paris y Ripley Marketplace</td></tr>
+        <tr><td><strong>Total torre</strong></td><td></td><td><strong>$11.371.333</strong></td><td></td></tr>
+        <tr><td>Monitor (aparte)</td><td><a href="https://www.solotodo.cl/products/257662">LG UltraGear 32GS95UV 32&quot; 4K 240 Hz OLED</a>; opción IPS <a href="https://www.solotodo.cl/products/407322">MSI MAG 321UPD E14 32&quot; 4K 144 Hz</a> a $399.990</td><td>$899.990</td><td>Tienda Oficial LG</td></tr>
       </tbody>
     </table></div>
-    <div class="box info"><strong>Alternativas.</strong> 4K sensato: <a href="https://www.solotodo.cl/products/266473">MSI RTX 5080 Inspire 3X OC 16 GB</a> a $1.766.930, total $4.714.590; en Doom The Dark Ages 4K rinde 86 FPS nativos, 139 FPS con DLSS calidad y FG x4 y 157 a 170 FPS con DLSS rendimiento x4. Procesador para trabajo y juego: Ryzen 9 9950X3D ($776.990). RAM 64 GB: Kingston Fury Beast RGB 2 x 32 DDR5-5600 ($1.191.343). Almacenamiento: Kingston NV3 4 TB PCIe 4.0 ($543.990), $400.000 menos sin impacto en FPS.</div>
+    <div class="box info"><strong>Alternativas.</strong> 4K sensato: <a href="https://www.solotodo.cl/products/415369">MSI RTX 5080 Ventus 3X OC 16 GB</a> a $2.099.424, total $5.177.029; en Doom The Dark Ages 4K rinde 86 FPS nativos, 139 FPS con DLSS calidad y FG x4 y 157 a 170 FPS con DLSS rendimiento x4. Procesador para trabajo y juego: Ryzen 9 9950X3D ($779.900). RAM 64 GB: Corsair Vengeance 2 x 32 DDR5-6000 ($1.399.990). Almacenamiento: Kingston NV3 4 TB PCIe 4.0 ($617.120), $291.870 menos sin impacto en FPS.</div>
   </div>
 </section>
 
@@ -927,10 +979,10 @@ html.light {
     <div class="table-scroll"><table class="data wide">
       <thead><tr><th>Equipo</th><th>Siguiente tarjeta de video</th><th>Techo de procesador en la misma placa</th><th>RAM</th><th>Qué obliga a cambiar la plataforma</th></tr></thead>
       <tbody>
-        <tr><td><strong>Estado del arte</strong> (AM4, DDR4)</td><td>RX 9060 XT 16 GB ($549.990) o RX 9070 GRE ($689.990) con la fuente de 650 W; RX 9070 XT ($954.990) exige fuente de 750 W. La A520M es PCIe 3.0, comprobado suficiente incluso para una 9070 XT.</td><td>Ryzen 7 5700X ($228.310) o Ryzen 7 5800X3D ($437.900). Socket cerrado: el 5800X3D cuesta más que un 7600X con placa AM5, por eso el salto de procesador conviene hacerlo cambiando de plataforma.</td><td>Segundo módulo de 16 GB DDR4 ($104.990) para 32 GB en doble canal.</td><td>Cuando se quiera un procesador superior al 5800X3D: placa AM5 ($109.440) + Ryzen 5 7600X ($179.990) + 16 GB DDR5 ($239.995), cerca de $530.000, reutilizando GPU, SSD, fuente y gabinete.</td></tr>
-        <tr><td><strong>Estado del arte</strong> (AM4, DDR4)</td><td>RX 9060 XT 16 GB ($549.990) o RX 9070 GRE ($689.990) con la fuente de 650 W; RX 9070 XT ($954.990) exige fuente de 750 W. La A520M es PCIe 3.0, comprobado suficiente incluso para una 9070 XT.</td><td>Ryzen 7 5700X ($228.310) o Ryzen 7 5800X3D ($437.900). Socket cerrado: el 5800X3D cuesta más que un 7600X con placa AM5, por eso el salto de procesador conviene hacerlo cambiando de plataforma.</td><td>Segundo módulo de 16 GB DDR4 ($104.990) para 32 GB en doble canal.</td><td>Cuando se quiera un procesador superior al 5800X3D: placa AM5 ($109.440) + Ryzen 5 7600X ($179.990) + 16 GB DDR5 ($239.995), cerca de $530.000, reutilizando GPU, SSD, fuente y gabinete.</td></tr>
-        <tr><td><strong>Estado del arte</strong> (AM4, DDR4)</td><td>RX 9060 XT 16 GB ($549.990) o RX 9070 GRE ($689.990) con la fuente de 650 W; RX 9070 XT ($954.990) exige fuente de 750 W. La A520M es PCIe 3.0, comprobado suficiente incluso para una 9070 XT.</td><td>Ryzen 7 5700X ($228.310) o Ryzen 7 5800X3D ($437.900). Socket cerrado: el 5800X3D cuesta más que un 7600X con placa AM5, por eso el salto de procesador conviene hacerlo cambiando de plataforma.</td><td>Segundo módulo de 16 GB DDR4 ($104.990) para 32 GB en doble canal.</td><td>Cuando se quiera un procesador superior al 5800X3D: placa AM5 ($109.440) + Ryzen 5 7600X ($179.990) + 16 GB DDR5 ($239.995), cerca de $530.000, reutilizando GPU, SSD, fuente y gabinete.</td></tr>
-        <tr><td><strong>Estado del arte</strong> (AM4, DDR4)</td><td>RX 9060 XT 16 GB ($549.990) o RX 9070 GRE ($689.990) con la fuente de 650 W; RX 9070 XT ($954.990) exige fuente de 750 W. La A520M es PCIe 3.0, comprobado suficiente incluso para una 9070 XT.</td><td>Ryzen 7 5700X ($228.310) o Ryzen 7 5800X3D ($437.900). Socket cerrado: el 5800X3D cuesta más que un 7600X con placa AM5, por eso el salto de procesador conviene hacerlo cambiando de plataforma.</td><td>Segundo módulo de 16 GB DDR4 ($104.990) para 32 GB en doble canal.</td><td>Cuando se quiera un procesador superior al 5800X3D: placa AM5 ($109.440) + Ryzen 5 7600X ($179.990) + 16 GB DDR5 ($239.995), cerca de $530.000, reutilizando GPU, SSD, fuente y gabinete.</td></tr>
+        <tr><td><strong>Entrada</strong> (AM4, DDR4)</td><td>RX 9060 XT 16 GB ($734.507) o RX 9070 GRE ($759.990) con la fuente de 650 W; RX 9070 XT ($1.059.900) exige fuente de 750 W. La A520M es PCIe 3.0, comprobado suficiente incluso para una 9070 XT.</td><td>Ryzen 7 5700X ($200.590) o Ryzen 7 5800X3D ($447.000). Socket cerrado: el 5800X3D cuesta más que un 7600X con placa AM5, por eso el salto de procesador conviene hacerlo cambiando de plataforma.</td><td>Segundo módulo de 16 GB DDR4 ($129.500) para 32 GB en doble canal.</td><td>Cuando se quiera un procesador superior al 5800X3D: placa AM5 ($134.400) + Ryzen 5 7600X ($199.990) + 16 GB DDR5 ($254.990), $589.380 en total, reutilizando GPU, SSD, fuente y gabinete.</td></tr>
+        <tr><td><strong>Media</strong> (AM5, B840M)</td><td>RX 9070 XT ($1.059.900) con la misma fuente de 750 W; RTX 5070 Ti ($1.499.990) o RTX 5080 ($2.099.424) con fuente de 850 W. PCIe 4.0 x16 y dos M.2.</td><td>Ryzen 7 7800X3D ($434.990) o Ryzen 7 9850X3D ($584.155), previa actualización de BIOS. Zen 6 se anunció para AM5.</td><td>Segundo módulo de 16 GB DDR5-5600 ($254.990) para 32 GB.</td><td>Nada en el horizonte de 3 a 4 años; la placa es micro ATX y sin PCIe 5.0, que hoy no cambia los FPS.</td></tr>
+        <tr><td><strong>Alta</strong> (AM5, X870)</td><td>RTX 5080 ($2.099.424) con la fuente de 850 W; RTX 5090 ($8.293.728) exige fuente de 1.000 a 1.200 W con conector 12V-2x6. PCIe 5.0 x16, USB4.</td><td>Ryzen 7 9850X3D ($584.155) o Ryzen 9 9950X3D ($779.900) para trabajo y juego.</td><td>Kit de 2 x 32 GB ($1.399.990) para 64 GB; los cuatro zócalos admiten combinarlo con los módulos actuales a menor frecuencia.</td><td>Nada; la placa cubre GPU y SSD de próxima generación.</td></tr>
+        <tr><td><strong>Estado del arte</strong> (AM5, X870E)</td><td>Próxima generación Nvidia o AMD por PCIe 5.0, con la fuente de 1.200 W ya dimensionada.</td><td>Cualquier Ryzen AM5 futuro (Zen 6) con actualización de BIOS.</td><td>96 GB (2 x 48) o 128 GB (4 x 32) para trabajo profesional.</td><td>Nada; cuatro M.2 (uno Gen5), USB4 y WiFi 7 ya incluidos.</td></tr>
       </tbody>
     </table></div>
     <div class="box info"><strong>Orden de actualización recomendado:</strong> primero la tarjeta de video (explica 70 % a 80 % de los FPS), después el procesador, luego RAM y almacenamiento, y al final placa y fuente. Al cambiar de tarjeta conviene revisar el largo máximo del gabinete (todos los elegidos admiten tarjetas de 360 mm o más) y la potencia de la fuente.</div>
@@ -940,17 +992,19 @@ html.light {
 <section class="section light" id="comparativa">
   <div class="inner reveal">
     <div class="section-tag">Comparativa</div>
-    <h2 class="section-title">Las cinco opciones lado a lado</h2>
+    <h2 class="section-title">Las cuatro opciones lado a lado</h2>
     <div class="table-scroll"><table class="data wide">
       <thead><tr><th></th><th>Entrada</th><th>Media</th><th>Alta</th><th>Estado del arte</th></tr></thead>
       <tbody>
-        <tr><td>Total torre</td><td>$796.050</td><td>$1.538.875</td><td>$2.587.560</td><td>$7.216.865</td></tr>
-        <tr><td>Con monitor sugerido</td><td>$875.950</td><td>$1.631.775</td><td>$2.732.550</td><td>$8.116.855</td></tr>
+        <tr><td>Total torre</td><td>$942.380</td><td>$1.641.640</td><td>$2.754.640</td><td>$11.371.333</td></tr>
+        <tr><td>Total el 11 de octubre</td><td>$796.050</td><td>$1.538.875</td><td>$2.587.560</td><td>$7.216.865</td></tr>
+        <tr><td>Alza desde octubre</td><td>18 %</td><td>7 %</td><td>6 %</td><td>58 %</td></tr>
+        <tr><td>Con monitor sugerido</td><td>$1.035.370</td><td>$1.745.540</td><td>$2.914.440</td><td>$12.271.323</td></tr>
         <tr><td>WoW en 1080p</td><td>Más de 60 FPS en calidad alta</td><td>Más de 144 FPS</td><td>Más de 144 FPS, también en 1440p</td><td>Más de 144 FPS en 4K</td></tr>
         <tr><td>Plataforma</td><td>AM4, DDR4</td><td>AM5, DDR5</td><td>AM5, DDR5</td><td>AM5, DDR5</td></tr>
         <tr><td>Memoria de video</td><td>8 GB</td><td>12 GB</td><td>16 GB</td><td>32 GB</td></tr>
         <tr><td>RAM</td><td>16 GB</td><td>16 GB</td><td>32 GB</td><td>48 GB</td></tr>
-        <tr><td>Fuente</td><td>650 W Gold</td><td>750 W Gold</td><td>850 W Gold</td><td>1200 W Gold ATX 3.1</td></tr>
+        <tr><td>Fuente</td><td>650 W Gold</td><td>750 W Gold</td><td>850 W Gold</td><td>1200 W Platinum</td></tr>
         <tr><td>Upgrade futuro</td><td>Hasta Ryzen 5800X3D y GPU de hasta 250 W</td><td>Cualquier Ryzen 7000/9000 y GPU hasta 300 W</td><td>Cualquier Ryzen 9000 y GPU hasta 360 W</td><td>Completo</td></tr>
       </tbody>
     </table></div>
@@ -962,10 +1016,10 @@ html.light {
     <div class="section-tag">Recomendaciones</div>
     <h2 class="section-title">Antes de comprar</h2>
     <div class="grid-4">
-      <div class="card"><div class="card-icon">⏱️</div><div class="card-title">Decidir pronto</div><div class="card-desc">La RAM sigue subiendo. Conviene cotizar y cerrar rápido, en una o dos tiendas para pagar menos despachos.</div></div>
+      <div class="card"><div class="card-icon">⏱️</div><div class="card-title">Decidir pronto</div><div class="card-desc">Entre octubre y diciembre las cuatro torres subieron de precio, sobre todo por la memoria y las tarjetas de video. Conviene cotizar y cerrar rápido, en una o dos tiendas para pagar menos despachos.</div></div>
       <div class="card"><div class="card-icon">🔧</div><div class="card-title">Pedir la BIOS actualizada</div><div class="card-desc">En las opciones con AM5, pedir en la tienda que la placa venga con la BIOS al día. Es obligatorio para los Ryzen 9000.</div></div>
       <div class="card"><div class="card-icon">📦</div><div class="card-title">Verificar stock y precio</div><div class="card-desc">Los precios cambian a diario y varias ofertas son con transferencia. Cada componente tiene su enlace para revisar antes de pagar.</div></div>
-      <div class="card"><div class="card-icon">🖥️</div><div class="card-title">El monitor acompaña a los FPS</div><div class="card-desc">165 a 240 Hz en 1080p, 200 a 280 Hz en 1440p y 144 a 240 Hz en 4K. Un monitor de 60 Hz desperdicia los FPS de sobra.</div></div>
+      <div class="card"><div class="card-icon">🖥️</div><div class="card-title">El monitor acompaña a los FPS</div><div class="card-desc">165 a 240 Hz en 1080p, 200 a 240 Hz en 1440p y 144 a 240 Hz en 4K. Un monitor de 60 Hz desperdicia los FPS de sobra.</div></div>
     </div>
   </div>
 </section>
@@ -974,13 +1028,13 @@ html.light {
   <div class="inner reveal">
     <div class="section-tag">WoW Forever</div>
     <h2 class="section-title">Qué es World of Warcraft: Forever</h2>
-    <p class="section-subtitle">Sale el 4 de noviembre de 2026. Es la versión de Azeroth pensada para quien llega por primera vez, para quien lleva años jugando y para quien lo dejó en algún momento y quiere volver. En este video oficial de cuatro minutos se explica qué es y en qué se diferencia del WoW moderno y del Classic.</p>
+    <p class="section-subtitle">Salió el 04 de noviembre. Es la versión de Azeroth pensada para quien llega por primera vez, para quien lleva años jugando y para quien lo dejó en algún momento y quiere volver. En este video oficial de cuatro minutos se explica qué es y en qué se diferencia del WoW moderno y del Classic.</p>
     <div class="video-wrap"><iframe src="https://www.youtube-nocookie.com/embed/dvueCoFTkCk" title="World of Warcraft: Forever" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
     <p class="section-subtitle text-par">Cualquiera de las cuatro configuraciones de esta página lo mueve con holgura; la diferencia está en la resolución y los FPS que quieras, y en cuánto margen de actualización dejas para los años que vienen.</p>
   </div>
 </section>
 
-<div class="footer-legal">Análisis preparado por Camilo para Felipe. Precios tomados de las tiendas publicadas en SoloTodo el 11 de octubre de 2026 (precio oferta, que en varias tiendas corresponde a pago con transferencia). Rendimiento según benchmarks realizados en juegos actuales durante 2025 y 2026. Los precios y el stock cambian a diario; cada componente lleva su enlace para verificar antes de comprar.</div>
+<div class="footer-legal">Análisis preparado por Camilo para Felipe. Precios tomados de las tiendas publicadas en SoloTodo el 18 de diciembre del 2026 (precio oferta, que en varias tiendas corresponde a pago con transferencia). Rendimiento según benchmarks realizados en juegos actuales durante 2025 y 2026. Los precios y el stock cambian a diario; cada componente lleva su enlace para verificar antes de comprar.</div>
 
 </main>
 </div>
@@ -1014,32 +1068,39 @@ html.light {
     t.innerHTML += t.innerHTML;
   });
 
+  /* --- barra superior del teléfono: su logo se oculta mientras se ve el de la portada, para no mostrarlo dos veces --- */
+  (function () {
+    var logo = [].slice.call(document.querySelectorAll(".hero .cover-logo")).filter(function (l) { return l.offsetParent !== null; })[0];
+    if (!logo || !("IntersectionObserver" in window)) return;
+    new IntersectionObserver(function (es) { document.body.classList.toggle("en-portada", es[0].isIntersecting); }, { rootMargin: "-54px 0px 0px 0px" }).observe(logo);
+  })();
+
   /* --- aparicion progresiva de secciones --- */
+  /* aparece cuando su borde superior sube 60 px dentro de la pantalla: un umbral en proporción del alto dejaba
+     invisible para siempre una sección más alta que unas ocho pantallas (una tabla larga en un teléfono) */
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("visible"); io.unobserve(e.target); } });
-  }, { threshold: .12 });
+  }, { threshold: 0, rootMargin: "0px 0px -60px 0px" });
   document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
 
-  /* --- tooltips --- */
+  /* --- tooltips: delegados en el documento, porque algunos .tip se crean después (montos del carrito y del retorno) --- */
   (function () {
-    var tips = document.querySelectorAll(".tip");
-    if (!tips.length) return;
-    var b = document.createElement("div"); b.id = "tip-bubble"; b.setAttribute("role", "tooltip");
-    document.body.appendChild(b);
+    var b = null;
     function show(el) {
+      if (!el.getAttribute("data-tip")) return;
+      if (!b) { b = document.createElement("div"); b.id = "tip-bubble"; b.setAttribute("role", "tooltip"); document.body.appendChild(b); }
       b.textContent = el.getAttribute("data-tip"); b.classList.add("on");
       var r = el.getBoundingClientRect(), w = b.offsetWidth, h = b.offsetHeight;
       var x = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), window.innerWidth - w - 8);
       var y = r.top - h - 8, abajo = y < 8; if (abajo) y = r.bottom + 8; b.classList.toggle("below", abajo);
       b.style.left = x + "px"; b.style.top = y + "px";
     }
-    function hide() { b.classList.remove("on"); }
-    tips.forEach(function (el) {
-      el.addEventListener("mouseenter", function () { show(el); });
-      el.addEventListener("mouseleave", hide);
-      el.addEventListener("focus", function () { show(el); });
-      el.addEventListener("blur", hide);
-    });
+    function hide() { if (b) b.classList.remove("on"); }
+    var tipDe = function (e) { return e.target && e.target.closest ? e.target.closest(".tip") : null; };
+    document.addEventListener("mouseover", function (e) { var el = tipDe(e); if (el && !(e.relatedTarget && el.contains(e.relatedTarget))) show(el); });
+    document.addEventListener("mouseout", function (e) { var el = tipDe(e); if (el && !(e.relatedTarget && el.contains(e.relatedTarget))) hide(); });
+    document.addEventListener("focusin", function (e) { var el = tipDe(e); if (el) show(el); });
+    document.addEventListener("focusout", function (e) { if (tipDe(e)) hide(); });
     window.addEventListener("scroll", hide, { passive: true });
   })();
 
@@ -1060,15 +1121,21 @@ html.light {
    opcionales entran solo si su id está en st.options. Sin items, se usa own.monthly.
    st:  { total, baseLabel, modules: [títulos], unselected: [títulos], quoteCount, plan, options: [ids] }
    Sin backticks ni "${": este archivo se inyecta dentro de una template literal. */
-function roiPlanPagos(pcts) {
+/* palabras: nombres del plan según su cantidad de pagos (texts.planWords del bloque roi); por defecto, fases */
+/* unidad (texts.planUnit, por ejemplo "%") se escribe tras cada porcentaje: "tres pagos (50% / 25% / 25%)" */
+function roiPlanPagos(pcts, palabras, unidad) {
   var p = (pcts || []).filter(function (x) { return x > 0; });
   if (!p.length) return "";
-  var palabras = ["una fase", "dos fases", "tres fases", "cuatro fases", "cinco fases", "seis fases"];
-  return (palabras[p.length - 1] || p.length + " fases") + " (" + p.join(" / ") + ")";
+  palabras = palabras && palabras.length ? palabras : ["una fase", "dos fases", "tres fases", "cuatro fases", "cinco fases", "seis fases"];
+  return (palabras[p.length - 1] || p.length + " fases") + " (" + p.map(function (x) { return x + (unidad || ""); }).join(" / ") + ")";
 }
 function roiCalcular(cfg, st) {
   var t = cfg.texts || {}, ref = cfg.reference || {}, own = cfg.own || {};
-  var cur = cfg.currency || "";
+  /* st.fx (meta.fx): la referencia y el recurrente están en dólares y se convierten a la moneda local con la
+     tasa del día; st.total ya viene convertido */
+  var fx = st.fx || null;
+  var conv = function (n) { n = Number(n) || 0; return fx ? Math.round(n * fx.valor / fx.round) * fx.round : n; };
+  var cur = fx ? fx.symbol : (cfg.currency || "");
   var fmt = function (n) { return Number(n).toLocaleString("es-CL"); };
   var ORD = ["primer", "segundo", "tercer", "cuarto", "quinto", "sexto", "séptimo", "octavo", "noveno", "décimo"];
   var ord = function (n) { return ORD[n - 1] || n + "º"; };
@@ -1080,18 +1147,19 @@ function roiCalcular(cfg, st) {
     if (a.length === 1) return a[0];
     return a.slice(0, -1).join(", ") + " y " + a[a.length - 1];
   };
-  var total = Number(st.total) || 0, setup = Number(ref.setup) || 0;
+  var total = Number(st.total) || 0, setup = conv(ref.setup);
   var items = Array.isArray(own.items) ? own.items : null, opts = st.options || [];
   var incluidos = items ? items.filter(function (it) { return !it.optional || opts.indexOf(it.id) >= 0; }) : [];
-  var ownMonthly = items ? incluidos.reduce(function (a, it) { return a + (Number(it.monthly) || 0); }, 0) : (Number(own.monthly) || 0);
+  var ownMonthly = items ? incluidos.reduce(function (a, it) { return a + conv(it.monthly); }, 0) : conv(own.monthly);
   var capital = function (s) { s = String(s || ""); return s.charAt(0).toUpperCase() + s.slice(1); };
-  var refYear = (Number(ref.monthly) || 0) * 12, ownYear = ownMonthly * 12;
+  var refMonthly = conv(ref.monthly), refYear = refMonthly * 12, ownYear = ownMonthly * 12;
   var delta = refYear - ownYear;
   var mods = st.modules || [], unsel = st.unselected || [], quote = Number(st.quoteCount) || 0;
   var v = {
     currency: cur, total: fmt(total), setup: fmt(setup),
-    refMonthly: fmt(ref.monthly || 0), ownMonthly: fmt(ownMonthly),
-    items: capital(lista(incluidos.map(function (it) { return it.text || it.label || ""; }))),
+    refMonthly: fmt(refMonthly), ownMonthly: fmt(ownMonthly),
+    /* {monthly} en el texto de una partida: su monto mensual, convertido si hay tipo de cambio */
+    items: capital(lista(incluidos.map(function (it) { return tpl(it.text || it.label || "", { monthly: fx ? cur + fmt(conv(it.monthly)) : fmt(it.monthly) + " " + cur }); }))),
     refYearly: fmt(refYear), ownYearly: fmt(ownYear), delta: fmt(Math.abs(delta)),
     base: st.baseLabel || "", modules: lista(mods), unselected: lista(unsel), n: mods.length,
     plan: st.plan || "",
@@ -1166,10 +1234,12 @@ function roiTabla(r, cfg, esc) {
     var r = roiCalcular(rc, st);
     /* sin barras invertidas: este script vive dentro de una template literal */
     var negrita = function (s) { return txtRoi(s).replace(/[*][*](.+?)[*][*]/g, "<strong>$1</strong>"); };
-    var poner = function (k, v) { var el = sec.querySelector("[data-roi='" + k + "']"); if (el) el.innerHTML = negrita(v); };
+    var poner = function (k, v) { var el = sec.querySelector("[data-roi='" + k + "']"); if (el) { el.innerHTML = fxEnvolver(negrita(v)); fxTipsEn(el); } };
     poner("covers", r.covers); poner("initial", r.initial); poner("excluded", r.excluded); poner("note", r.note); poner("recurring-text", r.ownRecurring);
+    /* la columna de referencia solo cambia con la tasa del día; sin meta.fx queda como la compiló la plantilla */
+    if (st.fx) { poner("ref-initial", r.refInitial); poner("ref-recurring", r.refRecurring); }
     var tb = sec.querySelector("[data-roi='rows']");
-    if (tb) tb.innerHTML = roiTabla(r, rc, txtRoi);
+    if (tb) { tb.innerHTML = fxEnvolver(roiTabla(r, rc, txtRoi)); fxTipsEn(tb); }
   }
   var idsMarcados = function (lista) { return lista.filter(function (c) { return c.checked; }).map(function (c) { return c.getAttribute("data-id"); }); };
   /* bloques de retorno sin carrito: solo reaccionan a las partidas opcionales del recurrente */
@@ -1272,13 +1342,102 @@ function roiTabla(r, cfg, esc) {
     obs.observe(blk);
   });
 
+  /* --- tipo de cambio (meta.fx): los montos del contenido están en dólares y se muestran en la moneda local --- */
+  var FX = null;
+  var fxTasa = FX ? { valor: FX.valor, fecha: FX.fecha, uf: FX.uf } : null;
+  /* cada partida se convierte y redondea por separado, para que totales y planes de pago sumen exacto */
+  var fxMonto = function (usd) { return FX ? Math.round((Number(usd) || 0) * fxTasa.valor / FX.round) * FX.round : usd; };
+  /* un cargo en UF (extras con uf) se calcula con la UF del día */
+  var fxMontoUf = function (uf) { return FX && fxTasa.uf ? Math.round((Number(uf) || 0) * fxTasa.uf.valor / FX.round) * FX.round : 0; };
+  var fxFecha = function (f) { return String(f || "").split("-").reverse().join("-"); };
+  /* {cuando} en los tooltips: "de hoy" si el valor es del día (en la zona horaria de meta.fx.timeZone) y, si
+     todavía no llega el del día, "del dd-mm-aaaa" para no presentar como de hoy un valor anterior */
+  var fxHoy = FX ? (function () { try { return new Intl.DateTimeFormat("en-CA", { timeZone: FX.timeZone }).format(new Date()); } catch (e) { return ""; } })() : "";
+  var fxCuando = function (f) { return f && f === fxHoy ? "de hoy" : "del " + fxFecha(f); };
+  var fxDec = function (n) { return FX.symbol + Number(n).toLocaleString("es-CL", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+  var fxValor = function () { return fxDec(fxTasa.valor); };
+  function fxTipUf(el, uf) {
+    if (!FX || !FX.ufTip || !el || !fxTasa.uf) return;
+    el.classList.add("tip", "fx-tip"); el.setAttribute("tabindex", "0");
+    el.setAttribute("data-tip", FX.ufTip.split("{uf}").join(Number(uf).toLocaleString("es-CL")).split("{fecha}").join(fxFecha(fxTasa.uf.fecha)).split("{cuando}").join(fxCuando(fxTasa.uf.fecha)).split("{valor}").join(fxDec(fxTasa.uf.valor)));
+  }
+  /* tooltip de cada monto en moneda local (meta.fx.tip): su equivalente en dólares y la nota de la tasa del día;
+     sin el dólar original, el equivalente sale de dividir por la tasa (exacto en montos redondeados a la centena) */
+  function fxTip(el, local, dolares) {
+    if (!FX || !FX.tip || !el) return;
+    var usdEq = dolares != null ? dolares : Math.round(local / fxTasa.valor);
+    el.classList.add("tip", "fx-tip"); el.setAttribute("tabindex", "0");
+    el.setAttribute("data-tip", FX.tip.split("{usd}").join(Number(usdEq).toLocaleString("es-CL")).split("{fecha}").join(fxFecha(fxTasa.fecha)).split("{cuando}").join(fxCuando(fxTasa.fecha)).split("{valor}").join(fxValor()));
+  }
+  /* montos ya escritos en un texto (símbolo y cifra, como en el retorno): cada uno queda con su tooltip */
+  function fxEnvolver(html) {
+    if (!FX || !FX.tip) return html;
+    var partes = String(html).split(FX.symbol);
+    return partes[0] + partes.slice(1).map(function (p) {
+      var m = /^[0-9][0-9.]*/.exec(p); if (!m) return FX.symbol + p;
+      var cifra = m[0].replace(/[.]+$/, "");
+      return "<span class='fx-amt' data-fx='" + cifra.split(".").join("") + "'>" + FX.symbol + cifra + "</span>" + p.slice(cifra.length);
+    }).join("");
+  }
+  function fxTipsEn(raiz) { if (raiz) raiz.querySelectorAll(".fx-amt[data-fx]").forEach(function (el) { fxTip(el, Number(el.getAttribute("data-fx"))); }); }
+  function fxTextos() {
+    if (!FX) return;
+    document.querySelectorAll(".fx-usd").forEach(function (el) {
+      var d = parseFloat(el.getAttribute("data-usd"));
+      el.textContent = FX.symbol + fxMonto(d).toLocaleString("es-CL"); fxTip(el, fxMonto(d), d);
+    });
+    document.querySelectorAll(".fx-label").forEach(function (el) { el.textContent = FX.label.split("{fecha}").join(fxFecha(fxTasa.fecha)).split("{valor}").join(fxValor()); });
+    /* precio en UF (bloque price con uf): el monto se calcula con la UF del día y el tooltip muestra las UF */
+    document.querySelectorAll(".price-amount[data-uf]").forEach(function (el) {
+      var uf = parseFloat(el.getAttribute("data-uf")), n = el.querySelector(".price-number");
+      if (!fxTasa.uf) return;
+      var total = fxMontoUf(uf);
+      if (n) n.textContent = total.toLocaleString("es-CL");
+      fxTipUf(el, uf);
+      /* filas pct del plan de pagos de la misma sección: porcentaje del monto en UF; si suman 100, la última
+         absorbe el redondeo y el plan suma exacto */
+      var sec = el.closest("section");
+      if (sec) sec.querySelectorAll(".pay-view").forEach(function (v) {
+        var filas = Array.prototype.slice.call(v.querySelectorAll("tr[data-pct]"));
+        var suma = filas.reduce(function (a, tr) { return a + (parseFloat(tr.getAttribute("data-pct")) || 0); }, 0), acum = 0;
+        filas.forEach(function (tr, k) {
+          var p = parseFloat(tr.getAttribute("data-pct")) || 0, amt = tr.querySelector(".m-amt");
+          var monto = k === filas.length - 1 && Math.abs(suma - 100) < 0.01 ? total - acum : Math.round(total * p / 100 / FX.round) * FX.round;
+          acum += monto;
+          if (amt) { amt.textContent = FX.symbol + monto.toLocaleString("es-CL"); fxTipUf(amt, Math.round(uf * p) / 100); }
+        });
+      });
+    });
+  }
+  var fxEstado = function () { return FX ? { valor: fxTasa.valor, round: FX.round, symbol: FX.symbol } : null; };
+
   /* --- selector de módulos: actualiza inversión, plan por fases y retorno --- */
   document.querySelectorAll(".modules").forEach(function (blk) {
     var cfg; try { cfg = JSON.parse(blk.querySelector(".modules-config").textContent); } catch (e) { return; }
-    var KEYM = "incba-modulos-" + (blk.getAttribute("data-modules-block") || "") + "-" + location.pathname;
+    /* la clave incluye la preselección del contenido: si la propuesta cambia sus módulos marcados, la selección
+       que el navegador guardó de una versión anterior no la tapa */
+    var KEYM = "incba-modulos-" + (blk.getAttribute("data-modules-block") || "") + "-" + location.pathname + "-" +
+      cfg.items.filter(function (m) { return m.selected; }).map(function (m) { return m.id; }).join(".");
     var fmt = function (n) { return Number(n).toLocaleString("es-CL"); };
     var txt = function (s) { var d = document.createElement("div"); d.textContent = s; return d.innerHTML; };
     var checks = Array.prototype.slice.call(blk.querySelectorAll(".module-check"));
+    /* con meta.fx los precios del carrito pasan a la moneda local; los originales en dólares quedan guardados
+       para volver a convertir cuando llega la tasa del día */
+    var usd = { base: cfg.base.price, items: cfg.items.map(function (m) { return m.price; }), extras: (cfg.extras || []).map(function (x) { return x.price; }) };
+    var R = FX ? FX.round : 1, redondear = function (n) { return Math.round(n / R) * R; };
+    var conMoneda = function (n) { return FX ? cfg.currency + fmt(n) : cfg.currency + " " + fmt(n); };
+    function aplicarFx() {
+      if (!FX) return;
+      cfg.currency = FX.symbol;
+      cfg.base.price = fxMonto(usd.base);
+      cfg.items.forEach(function (m, k) { m.price = usd.items[k] == null ? null : fxMonto(usd.items[k]); });
+      (cfg.extras || []).forEach(function (x, k) { x.price = x.uf != null ? fxMontoUf(x.uf) : fxMonto(usd.extras[k]); });
+      blk.querySelectorAll(".module-card").forEach(function (card) {
+        var it = cfg.items.filter(function (m) { return m.id === card.getAttribute("data-module"); })[0], b = card.querySelector(".module-badge.price");
+        if (it && b && it.price != null) { b.textContent = conMoneda(it.price); fxTip(b, it.price, usd.items[cfg.items.indexOf(it)]); }
+      });
+    }
+    aplicarFx();
     try {
       var guardado = JSON.parse(localStorage.getItem(KEYM) || "null");
       if (Array.isArray(guardado)) checks.forEach(function (c) { if (!c.disabled) c.checked = guardado.indexOf(c.getAttribute("data-id")) >= 0; });
@@ -1296,9 +1455,24 @@ function roiTabla(r, cfg, esc) {
     try { var g2 = JSON.parse(localStorage.getItem(KEYO) || "null"); if (Array.isArray(g2)) roiOpts.forEach(function (c) { c.checked = g2.indexOf(c.getAttribute("data-id")) >= 0; }); } catch (e) {}
     var opciones = function () { return idsMarcados(roiOpts); };
     var firma = function () { return clave(seleccionados()) + "#" + clave(opciones()); }, firmaCmp = clave(cmpIds) + "#" + clave(cmpOpts);
-    if (priceSec) {
+    /* con paymentChoice el cliente elige el plan de pagos; sin él, el plan sale de paymentRules y el selector se oculta */
+    var elegible = !!cfg.paymentChoice;
+    if (priceSec && !elegible) {
       var tg = priceSec.querySelector(".pay-toggle"); if (tg) tg.style.display = "none";
       priceSec.querySelectorAll(".pay-view").forEach(function (v, k) { v.classList.toggle("active", k === 0); });
+    }
+    /* reglas entre módulos: requires marca los módulos de los que depende; excludes desmarca las alternativas
+       (basta declararlo en uno de los dos); al desmarcar un módulo se desmarcan los que lo requieren */
+    var fijar = function (id, on) { checks.forEach(function (c) { if (c.getAttribute("data-id") === id && !c.disabled) c.checked = on; }); };
+    function aplicarReglas(c) {
+      var id = c.getAttribute("data-id"), it = cfg.items.filter(function (m) { return m.id === id; })[0];
+      if (!it) return;
+      if (c.checked) {
+        (it.requires || []).forEach(function (r) { fijar(r, true); });
+        cfg.items.forEach(function (m) { if ((it.excludes || []).indexOf(m.id) >= 0 || (m.excludes || []).indexOf(id) >= 0) fijar(m.id, false); });
+      } else {
+        cfg.items.forEach(function (m) { if ((m.requires || []).indexOf(id) >= 0) fijar(m.id, false); });
+      }
     }
     function elegirPlan(total) {
       var reglas = cfg.paymentRules || [];
@@ -1313,19 +1487,22 @@ function roiTabla(r, cfg, esc) {
         var card = c.closest(".module-card"); if (card) card.classList.toggle("on", c.checked);
         if (c.checked && it) { sel.push(it); if (it.price == null) aCotizar++; else total += it.price; extra += it.weeks || 0; }
       });
+      /* cargos fijos fuera del selector (extras, por ejemplo un servicio en otra moneda con su equivalente): suman a la
+         inversión y al desglose; total sigue siendo el desarrollo, base de los porcentajes de pago, las reglas y el retorno */
+      var extras = cfg.extras || [], inversion = total + extras.reduce(function (a, x) { return a + (Number(x.price) || 0); }, 0);
       var extraSem = Math.ceil(extra), semTotal = cfg.base.weeks + extraSem;
       var n = blk.querySelector(".ms-count"), w = blk.querySelector(".ms-weeks"), l = blk.querySelector(".ms-label");
       if (n) n.textContent = String(sel.length);
       if (w) w.textContent = String(semTotal);
       if (l) l.textContent = sel.length === 1 ? cfg.texts.one : cfg.texts.many;
       if (priceSec) {
-        var num = priceSec.querySelector(".price-number"); if (num) num.textContent = fmt(total);
+        var num = priceSec.querySelector(".price-number"); if (num) { num.textContent = fmt(inversion); fxTip(num.closest(".price-amount"), inversion); }
         var lab = priceSec.querySelector(".price-label");
         if (lab) {
           if (!lab.getAttribute("data-base")) lab.setAttribute("data-base", cfg.labels.base || lab.textContent);
           var plantilla = sel.length === 1 && cfg.labels.withModule ? cfg.labels.withModule : (cfg.labels.withModules || "");
           if (sel.length === 1 && !cfg.labels.withModule) plantilla = plantilla.replace("módulos", "módulo");
-          lab.textContent = (sel.length && plantilla ? plantilla.replace("{n}", String(sel.length)) : lab.getAttribute("data-base")) + (aCotizar ? " (" + aCotizar + " a cotizar)" : "");
+          lab.textContent = (sel.length && plantilla ? plantilla.replace("{n}", String(sel.length)) : lab.getAttribute("data-base")) + (extras.length && cfg.labels.extras ? cfg.labels.extras : "") + (aCotizar ? " (" + aCotizar + " a cotizar)" : "");
         }
         var per = priceSec.querySelector(".price-period");
         if (per) {
@@ -1335,27 +1512,78 @@ function roiTabla(r, cfg, esc) {
         var bd = priceSec.querySelector(".price-breakdown");
         if (bd) {
           /* montos en columnas (signo, moneda, cifra) para que las cifras queden alineadas */
-          var monto = function (op, n) { return "<b class='amt'><em class='op'>" + op + "</em><em class='cur'>" + txt(cfg.currency) + "</em><em class='num'>" + fmt(n) + "</em></b>"; };
-          bd.innerHTML = sel.length
+          /* el signo vacío lleva un espacio fijo: una celda vacía no tiene línea base y el monto subiría respecto de su rótulo */
+          /* texts.sign (breakdownSign del bloque): signo de las partidas que se suman; vacío quita la columna del signo */
+          var signo = cfg.texts.sign != null ? cfg.texts.sign : "+";
+          bd.classList.toggle("sin-signo", !signo);
+          var monto = function (op, n, uf) { return "<b class='amt' data-fx='" + n + "'" + (uf != null ? " data-uf='" + uf + "'" : "") + ">" + (signo ? "<em class='op'>" + (op || "&nbsp;") + "</em>" : "") + "<em class='cur'>" + txt(cfg.currency) + "</em><em class='num'>" + fmt(n) + "</em></b>"; };
+          bd.innerHTML = sel.length || extras.length
             ? "<li><span>" + txt(cfg.base.label) + "</span>" + monto("", cfg.base.price) + "</li>" +
-              sel.map(function (m) { return "<li><span>" + txt(m.title) + "</span>" + (m.price == null ? "<b>" + txt(cfg.texts.quote) + "</b>" : monto("+", m.price)) + "</li>"; }).join("") +
-              "<li class='total'><span>" + txt(aCotizar ? cfg.texts.totalQuote : cfg.texts.total) + "</span>" + monto("", total) + "</li>"
+              sel.map(function (m) { return "<li><span>" + txt(m.title) + "</span>" + (m.price == null ? "<b>" + txt(cfg.texts.quote) + "</b>" : monto(signo, m.price)) + "</li>"; }).join("") +
+              extras.map(function (x) { return "<li><span>" + txt(x.label) + "</span>" + monto(signo, x.price, x.uf) + "</li>"; }).join("") +
+              "<li class='total'><span>" + txt(aCotizar ? cfg.texts.totalQuote : cfg.texts.total) + "</span>" + monto("", inversion) + "</li>"
             : "";
+          /* todas las cifras en una columna del ancho de la más larga, para que queden alineadas a la derecha */
+          var largo = 0; bd.querySelectorAll(".amt .num").forEach(function (el) { largo = Math.max(largo, el.textContent.length); });
+          bd.style.setProperty("--amt-num", Math.max(largo, 6) + "ch");
+          bd.querySelectorAll(".amt[data-fx]").forEach(function (el) {
+            if (el.hasAttribute("data-uf")) fxTipUf(el, Number(el.getAttribute("data-uf"))); else fxTip(el, Number(el.getAttribute("data-fx")));
+          });
         }
-        var regla = elegirPlan(total);
+        var regla = elegible ? null : elegirPlan(total);
         if (regla) {
           priceSec.querySelectorAll(".pay-view").forEach(function (v, k) { v.classList.toggle("active", k === (regla.plan || 0)); });
           var head = priceSec.querySelector(".pay-head"); if (head && regla.title) head.textContent = regla.title;
         }
-        priceSec.querySelectorAll(".pay-view.active tr[data-pct]").forEach(function (tr) {
-          var p = parseFloat(tr.getAttribute("data-pct")) || 0, amt = tr.querySelector(".m-amt");
-          pcts.push(p);
-          if (amt) amt.textContent = cfg.currency + " " + fmt(Math.round(total * p / 100));
+        /* filas: pct del total, base = % del núcleo, modules = suma de los módulos seleccionados del conjunto
+           ("*" = los que ninguna otra fila nombra); una fila de conjunto sin módulos marcados se oculta */
+        priceSec.querySelectorAll(elegible ? ".pay-view" : ".pay-view.active").forEach(function (v) {
+          var activa = v.classList.contains("active"), nombrados = [];
+          v.querySelectorAll("tr[data-modules]").forEach(function (tr) { var ids = tr.getAttribute("data-modules"); if (ids !== "*") nombrados = nombrados.concat(ids.split(",")); });
+          /* si los porcentajes de un tipo (pct o base) suman 100, la última fila de ese tipo absorbe el redondeo y el
+             plan suma exactamente el total */
+          var cuadre = function (sel) {
+            var filas = Array.prototype.slice.call(v.querySelectorAll(sel)), atributo = sel.slice(3, -1);
+            var suma = filas.reduce(function (a, tr) { return a + (parseFloat(tr.getAttribute(atributo)) || 0); }, 0);
+            return { ultima: Math.abs(suma - 100) < 0.01 ? filas[filas.length - 1] : null, acum: 0 };
+          };
+          var cPct = cuadre("tr[data-pct]"), cBase = cuadre("tr[data-base]");
+          /* paymentsIncludeExtras: los cargos fijos entran en los planes sin fila propia; los porcentajes se calculan
+             sobre la inversión completa y las filas base sobre el núcleo más esos cargos */
+          var conExtras = !!cfg.paymentsIncludeExtras;
+          var basePagos = conExtras ? inversion : total, nucleoPagos = cfg.base.price + (conExtras ? inversion - total : 0);
+          v.querySelectorAll("tr[data-pct], tr[data-base], tr[data-modules], tr[data-extra]").forEach(function (tr) {
+            var p = null, monto, amt = tr.querySelector(".m-amt");
+            /* extra = el cargo fijo con ese id, en su propia moneda (display); no entra en los porcentajes del desarrollo */
+            if (tr.hasAttribute("data-extra")) {
+              var x = extras.filter(function (e) { return e.id === tr.getAttribute("data-extra"); })[0];
+              tr.hidden = !x;
+              if (x && amt) { amt.textContent = x.display || conMoneda(x.price); if (!x.display) { if (x.uf != null) fxTipUf(amt, x.uf); else fxTip(amt, x.price); } }
+              var pcx = tr.querySelector(".m-pct"); if (pcx) pcx.textContent = "";
+              return;
+            }
+            if (tr.hasAttribute("data-pct")) {
+              p = parseFloat(tr.getAttribute("data-pct")) || 0;
+              monto = tr === cPct.ultima ? basePagos - cPct.acum : redondear(basePagos * p / 100); cPct.acum += monto;
+            }
+            else if (tr.hasAttribute("data-base")) {
+              monto = tr === cBase.ultima ? nucleoPagos - cBase.acum : redondear(nucleoPagos * (parseFloat(tr.getAttribute("data-base")) || 0) / 100); cBase.acum += monto;
+            }
+            else {
+              var ids = tr.getAttribute("data-modules"), parte = (parseFloat(tr.getAttribute("data-share")) || 100) / 100;
+              monto = Math.round(sel.filter(function (m) { return m.price != null && (ids === "*" ? nombrados.indexOf(m.id) < 0 : ids.split(",").indexOf(m.id) >= 0); })
+                .reduce(function (a, m) { return a + m.price; }, 0) * parte);
+              tr.hidden = !monto;
+            }
+            if (p == null) { p = basePagos ? Math.round(monto / basePagos * 100) : 0; var pc = tr.querySelector(".m-pct"); if (pc) pc.textContent = p + "%"; }
+            if (amt) { amt.textContent = conMoneda(monto); fxTip(amt, monto); }
+            if (activa && !tr.hidden) pcts.push(p);
+          });
         });
       }
       if (roiSec && rc) {
         var noSel = cfg.items.filter(function (m) { return m.price != null && sel.indexOf(m) < 0; }).map(function (m) { return m.title; });
-        pintarRoi(roiSec, rc, { total: total, baseLabel: cfg.base.label, modules: sel.map(function (m) { return m.title; }), unselected: noSel, quoteCount: aCotizar, plan: roiPlanPagos(pcts), options: opciones() });
+        pintarRoi(roiSec, rc, { total: cfg.paymentsIncludeExtras ? inversion : total, baseLabel: cfg.base.label, modules: sel.map(function (m) { return m.title; }), unselected: noSel, quoteCount: aCotizar, plan: roiPlanPagos(pcts, rc.texts && rc.texts.planWords, rc.texts && rc.texts.planUnit), fx: fxEstado(), options: opciones() });
         if (cmpBtn && cmpIds.length) {
           var igual = firma() === firmaCmp;
           cmpBtn.classList.toggle("on", igual);
@@ -1383,8 +1611,27 @@ function roiTabla(r, cfg, esc) {
         var pw = planSec.querySelector(".plan-weeks"); if (pw) pw.textContent = String(semTotal);
       }
       try { localStorage.setItem(KEYM, JSON.stringify(sel.map(function (m) { return m.id; }))); } catch (e) {}
+      pintarMenciones();
     }
-    checks.forEach(function (c) { c.addEventListener("change", actualizar); });
+    /* menciones a módulos ({{mod:ids|texto}}): verdes si todos están marcados, rojas si ninguno; las partidas
+       opcionales del retorno (por ejemplo el plan de soporte) cuentan como módulos; un id desconocido no se pinta */
+    function pintarMenciones() {
+      var marcados = seleccionados().concat(opciones());
+      var conocidos = checks.concat(roiOpts).map(function (c) { return c.getAttribute("data-id"); });
+      document.querySelectorAll(".mod-ref").forEach(function (el) {
+        var ids = (el.getAttribute("data-mod") || "").split(","), n = ids.filter(function (id) { return marcados.indexOf(id) >= 0; }).length;
+        var valido = ids.every(function (id) { return conocidos.indexOf(id) >= 0; });
+        el.classList.toggle("on", valido && n === ids.length);
+        el.classList.toggle("off", valido && n === 0);
+        if (valido) el.title = n === ids.length ? "Seleccionado en esta propuesta" : n === 0 ? "No seleccionado" : "Seleccionado en parte";
+      });
+    }
+    window.incbaPintarMenciones = pintarMenciones;
+    checks.forEach(function (c) { c.addEventListener("change", function () { aplicarReglas(c); actualizar(); }); });
+    /* llegó la tasa del día: se vuelven a convertir los precios y se recalcula todo */
+    document.addEventListener("incba:fx", function () { aplicarFx(); actualizar(); });
+    /* el retorno usa el plan de pagos que el cliente elige (showPay corre antes, desde el onclick del botón) */
+    if (priceSec && elegible) priceSec.querySelectorAll(".pay-toggle button").forEach(function (b) { b.addEventListener("click", actualizar); });
     if (cmpBtn && cmpIds.length) cmpBtn.addEventListener("click", function () {
       var igual = firma() === firmaCmp;
       var destino = igual ? (cmpPrev || []) : cmpIds, destinoOpts = igual ? (cmpPrevOpts || []) : cmpOpts;
@@ -1397,6 +1644,24 @@ function roiTabla(r, cfg, esc) {
     roiOpts.forEach(function (c) { c.addEventListener("change", actualizar); });
     actualizar();
   });
+
+  /* --- tasa del día: si el archivo no responde o el valor queda fuera de rango, sigue la tasa con que se compiló --- */
+  if (FX) {
+    fxTextos();
+    fetch(FX.source + (FX.source.indexOf("?") < 0 ? "?" : "&") + "v=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d) return;
+        /* el dólar y la UF se validan por separado: el que no sirve queda con el valor de la compilación */
+        var v = Number(d.valor), u = d.uf ? Number(d.uf.valor) : 0, cambio = false;
+        if (v > 0 && !(FX.min && v < FX.min) && !(FX.max && v > FX.max)) { fxTasa.valor = v; fxTasa.fecha = d.fecha || fxTasa.fecha; cambio = true; }
+        if (FX.uf && u > 0 && !(FX.ufMin && u < FX.ufMin) && !(FX.ufMax && u > FX.ufMax)) { fxTasa.uf = { valor: u, fecha: d.uf.fecha || FX.uf.fecha }; cambio = true; }
+        if (!cambio) return;
+        fxTextos();
+        document.dispatchEvent(new Event("incba:fx"));
+      })
+      .catch(function () {});
+  }
 
   /* --- menú lateral: barra de progreso, índice activo al desplazarse, índice móvil y volver arriba --- */
   (function () {
@@ -1411,6 +1676,9 @@ function roiTabla(r, cfg, esc) {
     if (toTop) toTop.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
     var links = Array.prototype.slice.call(toc.querySelectorAll("ol a")), map = {};
     links.forEach(function (a) { map[a.getAttribute("href").slice(1)] = a; });
+    /* una sección sin entrada propia (nav: false) marca la entrada de la última sección anterior que la tiene */
+    var vigente = null;
+    document.querySelectorAll(".doc-main section[id]").forEach(function (s) { if (map[s.id]) vigente = map[s.id]; else if (vigente) map[s.id] = vigente; });
     var spy = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
         if (!e.isIntersecting) return;
