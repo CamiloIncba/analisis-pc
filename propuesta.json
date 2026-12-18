@@ -152,17 +152,17 @@
         {
           "icon": "🧠",
           "title": "RAM en crisis",
-          "desc": "16 GB DDR5 cuestan $254.990 y un kit de 32 GB parte en $579.900. La demanda de memoria para centros de datos de IA disparó el precio, y siguió subiendo desde octubre."
+          "desc": "16 GB DDR5 cuestan $254.990 y un kit de 32 GB parte en $579.900. La demanda de memoria para centros de datos de IA mantiene el precio alto."
         },
         {
           "icon": "🎮",
-          "title": "GPU al alza",
-          "desc": "La RX 9070 XT pasó de $759.900 en enero a $1.059.900. La RTX 5090 casi se duplicó desde octubre: la más barata con stock cuesta $8.293.728."
+          "title": "Tarjetas de video",
+          "desc": "La RX 9070 XT parte en $1.059.900 y la RTX 5080 en $2.099.424. La RTX 5090 más barata con stock cuesta $8.293.728."
         },
         {
           "icon": "🏆",
           "title": "Entrada: RX 9050",
-          "desc": "La RX 7600 subió a $449.900 y quedó en una sola tienda. La RX 9050 rinde a la par en los benchmarks y cuesta $405.710. La RTX 5050 cuesta $118.818 más y agrega DLSS 4."
+          "desc": "La RX 9050 cuesta $405.710 y rinde a la par de la RX 7600, que cuesta $449.900 y está en una sola tienda. La RTX 5050 cuesta $118.818 más y agrega DLSS 4."
         },
         {
           "icon": "🔩",
@@ -583,7 +583,7 @@
           "MegaBytes"
         ]
       ],
-      "note": "**Alternativas.** Nvidia: [ASUS Dual RTX 5070 OC 12 GB](https://www.solotodo.cl/products/278072) a $1.049.990, total $1.931.640, con DLSS 4 multiframe x4 y mejor path tracing. Un escalón más arriba en AMD: [ASRock RX 9070 Challenger 16 GB](https://www.solotodo.cl/products/270071) a $899.900, total $1.781.550, cerca de 20 % más potente que la GRE y con 16 GB de memoria de video. Más barata: [ASUS Dual RX 9060 XT 16 GB](https://www.solotodo.cl/products/355722) a $734.507, total $1.616.157; rinde cerca de 20 % menos que la GRE y la diferencia de precio bajó a $25.483, por lo que hoy conviene la GRE. El Peerless Assassin 120 es un cooler de doble torre: mantiene al 7600X silencioso y sirve igual para un 7800X3D o un 9850X3D si después se cambia el procesador."
+      "note": "**Alternativas.** Nvidia: [ASUS Dual RTX 5070 OC 12 GB](https://www.solotodo.cl/products/278072) a $1.049.990, total $1.931.640, con DLSS 4 multiframe x4 y mejor path tracing. Un escalón más arriba en AMD: [ASRock RX 9070 Challenger 16 GB](https://www.solotodo.cl/products/270071) a $899.900, total $1.781.550, cerca de 20 % más potente que la GRE y con 16 GB de memoria de video. Más barata: [ASUS Dual RX 9060 XT 16 GB](https://www.solotodo.cl/products/355722) a $734.507, total $1.616.157; rinde cerca de 20 % menos que la GRE y cuesta solo $25.483 menos, por lo que conviene la GRE. El Peerless Assassin 120 es un cooler de doble torre: mantiene al 7600X silencioso y sirve igual para un 7800X3D o un 9850X3D si después se cambia el procesador."
     },
     {
       "type": "table",
@@ -992,20 +992,6 @@
           "$11.371.333"
         ],
         [
-          "Total el 11 de octubre",
-          "$796.050",
-          "$1.538.875",
-          "$2.587.560",
-          "$7.216.865"
-        ],
-        [
-          "Alza desde octubre",
-          "18 %",
-          "7 %",
-          "6 %",
-          "58 %"
-        ],
-        [
           "Con monitor sugerido",
           "$1.035.370",
           "$1.745.540",
@@ -1066,7 +1052,7 @@
         {
           "icon": "⏱️",
           "title": "Decidir pronto",
-          "desc": "Entre octubre y diciembre las cuatro torres subieron de precio, sobre todo por la memoria y las tarjetas de video. Conviene cotizar y cerrar rápido, en una o dos tiendas para pagar menos despachos."
+          "desc": "Los precios de la memoria y de las tarjetas de video vienen subiendo. Conviene cotizar y cerrar rápido, en una o dos tiendas para pagar menos despachos."
         },
         {
           "icon": "🔧",
