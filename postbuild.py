@@ -3,6 +3,7 @@
 - Los enlaces internos de las galerias abren en la misma pestaña.
 - Cantidades de FPS en verde y columnas numericas de las tablas de rendimiento en verde.
 - Sin logos de marca ni texto de pie.
+- Sin difuminados ni degradados (manchas, vidrio, titulo en degrade): colores planos.
 Uso: python postbuild.py index.html
 """
 import io, os, re, sys
@@ -20,6 +21,19 @@ CSS = (".section-sub{margin-top:48px;padding-top:28px;border-top:1px solid var(-
        "@media(max-width:980px){#resumen .gallery.cols-2{max-width:none}#resumen .gallery-img{aspect-ratio:16/9}}"
        ".video-wrap{position:relative;width:100%;max-width:900px;margin:8px auto 28px;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000;box-shadow:0 18px 48px rgba(0,0,0,.35)}.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}"
        ".fps{color:#5AB9A7;font-weight:700;white-space:nowrap}")
+
+# Sin difuminados ni degradados: fuera las manchas desenfocadas de la portada, los fondos en degradado animado, el titulo
+# con degradado, el vidrio con desenfoque y los filetes en degrade. Quedan los colores planos del Manual de Marca.
+CSS_PLANO = (
+    ".orb{display:none}"
+    ".hero{background:#192343;background-size:auto;animation:none}"
+    ".cover-title{background-image:none;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:#FFFFFF;color:#FFFFFF}"
+    ".cover-divider{background:var(--primary)}"
+    ".section.dark{background:#192343;background-size:auto;animation:none}"
+    ".section.dark .card,.section.dark .side-card,.topbar{backdrop-filter:none;-webkit-backdrop-filter:none}"
+    ".card-icon,.section.dark .card-icon{background:rgba(var(--primary-rgb),.14)}"
+    ".card::before{background:var(--primary)}"
+    "#progress{background:var(--primary)}")
 
 JS = r"""
 (function(){
@@ -74,7 +88,7 @@ for logo in ("incba-logo-light.png", "incba-logo-dark.png"):
 
 # 3. estilos y script
 if ".fps{" not in s:
-    s = s.replace("</body>", "\n<style>" + CSS + "</style>\n<script>" + JS + "</script>\n</body>")
+    s = s.replace("</body>", "\n<style>" + CSS + CSS_PLANO + "</style>\n<script>" + JS + "</script>\n</body>")
 
 io.open(p, "w", encoding="utf-8").write(s)
 print("postbuild ok")
