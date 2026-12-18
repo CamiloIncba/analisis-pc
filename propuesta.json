@@ -181,10 +181,202 @@
     {
       "type": "table",
       "tone": "light",
+      "id": "wow-gamas",
+      "tag": "World of Warcraft: Forever",
+      "title": "Cómo corre WoW Forever en cada gama",
+      "subtitle": "Forever salió el 04 de noviembre con un aspecto gráfico nuevo, y con la calidad al máximo la tarjeta de video trabaja casi al 100 % incluso en 1080p. Desde el lanzamiento se publicaron dos pruebas con el juego final, una con 9 tarjetas de video y otra con 12 procesadores, ambas en Ventormenta. Con ellas se revisó cada gama. Todavía nadie ha publicado mediciones en raids.",
+      "headers": [
+        "Gama",
+        "WoW Forever",
+        "De dónde sale"
+      ],
+      "rows": [
+        [
+          "**Entrada** (1080p)",
+          "Más de 100 FPS en calidad media y entre 65 y 80 FPS con todo al máximo",
+          "Estimado. En calidad media la RTX 3050, más lenta que la RX 9050, mide 119 FPS. Al máximo la RTX 4070 mide 124 FPS y la RX 9050 rinde cerca del 60 % de esa tarjeta en comparativas generales. En ciudades el procesador pone el techo cerca de 100 FPS"
+        ],
+        [
+          "**Media** (1080p)",
+          "Entre 124 y 147 FPS con todo al máximo",
+          "Estimado. La RX 9070 GRE queda entre la RTX 4070 (124 FPS) y la RTX 5070 (147 FPS), las dos medidas en Ventormenta. Bajar un nivel la iluminación secundaria es el primer ajuste para llegar a 144 FPS"
+        ],
+        [
+          "**Alta** (1440p)",
+          "145 FPS en Ventormenta y 137 FPS en Villadorada con todo al máximo",
+          "Medido con la misma RX 9070 XT de esta gama. En 1080p sube a 163 FPS y 173 FPS"
+        ],
+        [
+          "**Estado del arte** (4K)",
+          "Sobre 132 FPS con todo al máximo",
+          "La RTX 5080 mide 132 FPS en Ventormenta y 137 FPS en Villadorada en 4K. De la RTX 5090 todavía no hay una medición publicada en este juego; en 4K rinde más que la 5080"
+        ]
+      ],
+      "note": "**Requisitos recomendados por Blizzard:** tarjeta de video DirectX 12 de 8 GB (RTX serie 40, Radeon RX 7000 o Arc serie B), 16 GB de RAM y SSD con 128 GB libres. Las cuatro configuraciones los cumplen en tarjeta de video, memoria y disco. **Si faltan FPS**, lo primero que se baja es la iluminación secundaria (Secondary Lighting) y los efectos de cómputo (Compute Effects): en una prueba hecha durante la beta, pasar los efectos de cómputo de Ultra a High subió de 178 a 229 FPS."
+    },
+    {
+      "type": "table",
+      "id": "wow-fps",
+      "tag": "WoW Forever · tarjetas de video",
+      "title": "WoW Forever con 9 tarjetas de video",
+      "subtitle": "Prueba publicada el 09 de noviembre, con el juego ya lanzado, en un equipo con Ryzen 9 7950X3D y 32 GB de RAM. Cada celda es FPS promedio / 1 % low en Ventormenta (Distrito de Mercaderes), una de las zonas más pesadas; en Villadorada los promedios son casi iguales. Calidad máxima es el nivel 10 de 10 del juego y calidad media el nivel 5.",
+      "headers": [
+        "Tarjeta de video",
+        "Calidad",
+        "1080p",
+        "1440p",
+        "4K"
+      ],
+      "rows": [
+        [
+          "GeForce RTX 5080",
+          "Máxima",
+          "Sin medir",
+          "159 / 74",
+          "132 / 66"
+        ],
+        [
+          "Radeon RX 9070 XT",
+          "Máxima",
+          "163 / 74",
+          "145 / 73",
+          "104 / 72"
+        ],
+        [
+          "GeForce RTX 5070",
+          "Máxima",
+          "147 / 71",
+          "123 / 74",
+          "88 / 62"
+        ],
+        [
+          "GeForce RTX 3090 Ti",
+          "Máxima",
+          "147 / 66",
+          "128 / 68",
+          "92 / 66"
+        ],
+        [
+          "GeForce RTX 4070",
+          "Máxima",
+          "124 / 68",
+          "96 / 69",
+          "65 / 50"
+        ],
+        [
+          "GeForce GTX 1080 Ti",
+          "Media",
+          "159 / 82",
+          "116 / 72",
+          "Sin medir"
+        ],
+        [
+          "GeForce RTX 2070 Super",
+          "Media",
+          "154 / 109",
+          "107 / 89",
+          "Sin medir"
+        ],
+        [
+          "GeForce RTX 3050",
+          "Media",
+          "119 / 94",
+          "81 / 64",
+          "Sin medir"
+        ],
+        [
+          "GeForce GTX 980 Ti",
+          "Media",
+          "90 / 73",
+          "64 / 52",
+          "Sin medir"
+        ]
+      ],
+      "note": "Con la calidad al máximo, el 1 % low en la ciudad queda entre 60 y 75 FPS casi sin importar la tarjeta ni la resolución: en esos momentos el límite lo ponen el procesador y el propio juego. La memoria de video usada fue de 5 a 6,5 GB en 1080p y llegó a 7,7 GB en 4K, por lo que 8 GB alcanzan. La prueba cubre dos zonas del juego y su autor advierte que es una impresión breve, sin raids."
+    },
+    {
+      "type": "table",
+      "tone": "light",
+      "id": "wow-cpu-fps",
+      "tag": "WoW Forever · procesadores",
+      "title": "WoW Forever con 12 procesadores",
+      "subtitle": "Prueba publicada el 06 de noviembre en Ventormenta (Distrito de Mercaderes), con una RTX 5090 y el detalle al máximo para que el límite lo ponga el procesador. Se usaron procesadores de generaciones anteriores; el más cercano al Ryzen 5 5500 de la gama de entrada es el Ryzen 5 5600.",
+      "headers": [
+        "Procesador",
+        "FPS promedio",
+        "1 % low"
+      ],
+      "rows": [
+        [
+          "Core i9-11900K (8 núcleos)",
+          "102,4",
+          "77"
+        ],
+        [
+          "Ryzen 5 5600 (6 núcleos)",
+          "100,2",
+          "74"
+        ],
+        [
+          "Core i7-10700K (8 núcleos)",
+          "87,0",
+          "65"
+        ],
+        [
+          "Core i9-9900K (8 núcleos)",
+          "86,1",
+          "64"
+        ],
+        [
+          "Core i5-10600K (6 núcleos)",
+          "77,1",
+          "58"
+        ],
+        [
+          "Core i7-8700K (6 núcleos)",
+          "75,7",
+          "56"
+        ],
+        [
+          "Ryzen 5 3600 (6 núcleos)",
+          "73,0",
+          "56"
+        ],
+        [
+          "Core i7-7700K (4 núcleos)",
+          "66,6",
+          "51"
+        ],
+        [
+          "Core i7-6700K (4 núcleos)",
+          "64,9",
+          "49"
+        ],
+        [
+          "Core i7-4790K (4 núcleos)",
+          "52,0",
+          "37"
+        ],
+        [
+          "Ryzen 5 1600X (6 núcleos)",
+          "50,6",
+          "36"
+        ],
+        [
+          "Ryzen 3 1200 (4 núcleos)",
+          "43,6",
+          "31"
+        ]
+      ],
+      "note": "Los procesadores actuales quedan por encima de esta tabla: en la prueba de tarjetas de video, el Ryzen 9 7950X3D promedió 159 FPS en la misma zona con la RTX 5080 trabajando al 50 a 70 %, con el procesador como límite."
+    },
+    {
+      "type": "table",
+      "tone": "light",
       "id": "entrada",
       "tag": "Gama de entrada · $942.380",
       "title": "World of Warcraft a más de 60 FPS en 1080p",
-      "subtitle": "WoW exige poco de la tarjeta de video y bastante de un núcleo del procesador en ciudades y raids. Ningún benchmark cubre WoW, así que el equipo se dimensionó con juegos más pesados medidos en esta misma plataforma: con Ryzen 5 5500 y RX 9050 en 1080p y calidad máxima, Battlefield 6 promedia 114 FPS, Ghost of Tsushima 101 FPS y The Last of Us Part II 95 FPS. Un juego con el perfil de WoW queda muy por sobre 60 FPS en calidad alta; en raids el límite lo pone el procesador.",
+      "subtitle": "WoW Forever estrenó aspecto gráfico y ahora exige más tarjeta de video que el WoW anterior. Con las mediciones publicadas tras el lanzamiento, este equipo queda sobre 100 FPS en calidad media y entre 65 y 80 FPS con todo al máximo (estimado); en ciudades llenas el procesador pone el techo cerca de 100 FPS. En juegos más pesados medidos en esta misma plataforma, con Ryzen 5 5500 y RX 9050 en 1080p y calidad máxima, Battlefield 6 promedia 114 FPS, Ghost of Tsushima 101 FPS y The Last of Us Part II 95 FPS.",
       "headers": [
         "Componente",
         "Modelo",
@@ -968,11 +1160,11 @@
           "$12.271.323"
         ],
         [
-          "WoW en 1080p",
-          "Más de 60 FPS en calidad alta",
-          "Más de 144 FPS",
-          "Más de 144 FPS, también en 1440p",
-          "Más de 144 FPS en 4K"
+          "WoW Forever",
+          "Más de 100 FPS en calidad media en 1080p (estimado)",
+          "124 a 147 FPS al máximo en 1080p (estimado)",
+          "145 FPS al máximo en 1440p (medido)",
+          "Sobre 132 FPS al máximo en 4K"
         ],
         [
           "Plataforma",
@@ -1038,18 +1230,6 @@
           "title": "El monitor acompaña a los FPS",
           "desc": "165 a 240 Hz en 1080p, 200 a 240 Hz en 1440p y 144 a 240 Hz en 4K. Un monitor de 60 Hz desperdicia los FPS de sobra."
         }
-      ]
-    },
-    {
-      "type": "text",
-      "tone": "dark",
-      "id": "wow-forever",
-      "tag": "WoW Forever",
-      "title": "Qué es World of Warcraft: Forever",
-      "subtitle": "Salió el 04 de noviembre. Es la versión de Azeroth pensada para quien llega por primera vez, para quien lleva años jugando y para quien lo dejó en algún momento y quiere volver. En este video oficial de cuatro minutos se explica qué es y en qué se diferencia del WoW moderno y del Classic.",
-      "paragraphs": [
-        "[[VIDEO:dvueCoFTkCk]]",
-        "Cualquiera de las cuatro configuraciones de esta página lo mueve con holgura; la diferencia está en la resolución y los FPS que quieras, y en cuánto margen de actualización dejas para los años que vienen."
       ]
     }
   ]
