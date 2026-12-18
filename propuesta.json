@@ -8,7 +8,6 @@
     "legal": ""
   },
   "cover": {
-    "badge": "PC gaming en Chile 2026",
     "title": "Análisis de Hardware",
     "subtitle": "Cuatro configuraciones con precios reales de tiendas chilenas y con el rendimiento medido en diferentes juegos actuales",
     "meta": [
@@ -19,10 +18,6 @@
       {
         "label": "Rendimiento",
         "value": "Benchmarks en juegos actuales, 2025 y 2026"
-      },
-      {
-        "label": "Preparado por",
-        "value": "Camilo, para Felipe"
       }
     ],
     "scrollHint": "DESLIZA PARA VER EL ANÁLISIS"
