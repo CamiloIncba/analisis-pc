@@ -9,7 +9,7 @@
   },
   "cover": {
     "title": "Análisis de Hardware",
-    "subtitle": "Cuatro configuraciones con precios reales de tiendas chilenas y con el rendimiento medido en diferentes juegos actuales",
+    "subtitle": "Tres configuraciones con precios reales de tiendas chilenas y con el rendimiento medido en diferentes juegos actuales",
     "meta": [
       {
         "label": "Precios",
@@ -54,28 +54,10 @@
           "desc": "Los mismos juegos a más de 144 FPS en 1440p.",
           "href": "#alta"
         }
-      ]
-    },
-    {
-      "type": "gallery",
-      "id": "tener-en-cuenta",
-      "tag": "Para tener en cuenta",
-      "title": "El extremo superior",
-      "subtitle": "Una referencia que ayuda a ubicar las tres gamas: lo máximo que hoy se puede comprar en Chile para jugar.",
-      "columns": 2,
-      "cta": "Ver detalle",
-      "items": [
-        {
-          "image": "gabinete-arte.jpg",
-          "alt": "Gabinete Cooler Master Elite 681",
-          "title": "Lo más potente que el dinero puede comprar en Chile - Estado del arte · $11.371.333",
-          "desc": "4K con los mejores componentes disponibles: Ryzen 7 9850X3D y GeForce RTX 5090.",
-          "href": "#arte"
-        }
       ],
       "quote": {
         "text": "La tarjeta de video es la que hace casi todo el trabajo: de ella salen 7 u 8 de cada 10 cuadros por segundo. El procesador importa cuando se juega en 1080p; en 1440p y 4K ya casi no se nota.",
-        "who": "Con esta regla se ordenaron las cuatro opciones"
+        "who": "Con esta regla se ordenaron las tres opciones"
       }
     },
     {
@@ -198,14 +180,9 @@
           "**Alta** (1440p)",
           "145 FPS en Ventormenta y 137 FPS en Villadorada con todo al máximo",
           "Medido con la misma RX 9070 XT de esta gama. En 1080p sube a 163 FPS y 173 FPS"
-        ],
-        [
-          "**Estado del arte** (4K)",
-          "Sobre 132 FPS con todo al máximo",
-          "La RTX 5080 mide 132 FPS en Ventormenta y 137 FPS en Villadorada en 4K. De la RTX 5090 todavía no hay una medición publicada en este juego; en 4K rinde más que la 5080"
         ]
       ],
-      "note": "**Requisitos recomendados por Blizzard:** tarjeta de video DirectX 12 de 8 GB (RTX serie 40, Radeon RX 7000 o Arc serie B), 16 GB de RAM y SSD con 128 GB libres. Las cuatro configuraciones los cumplen en tarjeta de video, memoria y disco. **Si faltan FPS**, lo primero que se baja es la iluminación secundaria (Secondary Lighting) y los efectos de cómputo (Compute Effects): en una prueba hecha durante la beta, pasar los efectos de cómputo de Ultra a High subió de 178 a 229 FPS."
+      "note": "**Requisitos recomendados por Blizzard:** tarjeta de video DirectX 12 de 8 GB (RTX serie 40, Radeon RX 7000 o Arc serie B), 16 GB de RAM y SSD con 128 GB libres. Las tres configuraciones los cumplen en tarjeta de video, memoria y disco. **Si faltan FPS**, lo primero que se baja es la iluminación secundaria (Secondary Lighting) y los efectos de cómputo (Compute Effects): en una prueba hecha durante la beta, pasar los efectos de cómputo de Ultra a High subió de 178 a 229 FPS."
     },
     {
       "type": "table",
@@ -774,139 +751,11 @@
     },
     {
       "type": "table",
-      "tone": "light",
-      "id": "arte",
-      "tag": "Lo más potente que el dinero puede comprar en Chile - Estado del arte · $11.371.333",
-      "title": "4K con lo mejor que se vende en Chile",
-      "subtitle": "La única tarjeta que promedia sobre 144 FPS en 4K es la RTX 5090: 151 FPS de media en 15 juegos, frente a 112 FPS de la RTX 4090 y 101 FPS de la RTX 5080. En Cyberpunk 4K con RT ultra da 80 FPS y con DLSS 4 multiframe supera los 200 FPS. El Ryzen 7 9850X3D es hoy el procesador más rápido para juegos en todos los benchmarks; a 4K la diferencia con un 7800X3D es de 2 % a 6 %, pero en esta gama el objetivo es tener los mejores mínimos. La memoria va a 48 GB DDR5-6000, el punto óptimo de AM5, y el almacenamiento a 4 TB PCIe 5.0.",
-      "headers": [
-        "Componente",
-        "Modelo",
-        "Precio",
-        "Tienda más barata"
-      ],
-      "rows": [
-        [
-          "Procesador",
-          "[AMD Ryzen 7 9850X3D](https://www.solotodo.cl/products/382839) (8 núcleos, 3D V-Cache 2ª gen.)",
-          "$584.155",
-          "Nuevatec"
-        ],
-        [
-          "Cooler",
-          "[Thermalright Frozen Prism 360 Black](https://www.solotodo.cl/products/432760) (líquida 360)",
-          "$71.990",
-          "MegaBytes"
-        ],
-        [
-          "Placa madre",
-          "[Gigabyte X870E AORUS Elite WiFi 7](https://www.solotodo.cl/products/256222) (AM5, ATX, PCIe 5.0, USB4)",
-          "$349.990",
-          "MegaBytes"
-        ],
-        [
-          "Memoria",
-          "[Corsair Vengeance 48 GB (2 x 24) DDR5-6000 CL36](https://www.solotodo.cl/products/382889)",
-          "$899.500",
-          "MyShop"
-        ],
-        [
-          "Tarjeta de video",
-          "[Gigabyte GeForce RTX 5090 Windforce OC 32 GB](https://www.solotodo.cl/products/273551)",
-          "$8.293.728",
-          "Winpy"
-        ],
-        [
-          "SSD",
-          "[Kingston FURY Renegade G5 4 TB PCIe 5.0](https://www.solotodo.cl/products/273935)",
-          "$908.990",
-          "MyShop"
-        ],
-        [
-          "Fuente",
-          "[MSI MAG A1200PLS PCIE5 1200 W 80 Plus Platinum](https://www.solotodo.cl/products/403641)",
-          "$187.990",
-          "UG Store / Tecnomas.cl"
-        ],
-        [
-          "Gabinete",
-          "[Cooler Master Elite 681 Black](https://www.solotodo.cl/products/360214) (ATX, 4 ventiladores ARGB, vidrio templado, GPU hasta 410 mm)",
-          "$74.990",
-          "PC Factory"
-        ],
-        [
-          "**Total torre**",
-          "",
-          "**$11.371.333**",
-          ""
-        ]
-      ],
-      "note": "**Alternativas.** 4K sensato: [MSI RTX 5080 Ventus 3X OC 16 GB](https://www.solotodo.cl/products/415369) a $2.099.424, total $5.177.029; en Doom The Dark Ages 4K rinde 86 FPS nativos, 139 FPS con DLSS calidad y FG x4 y 157 a 170 FPS con DLSS rendimiento x4. Procesador para trabajo y juego: Ryzen 9 9950X3D ($779.900). RAM 64 GB: Corsair Vengeance 2 x 32 DDR5-6000 ($1.399.990). Almacenamiento: Kingston NV3 4 TB PCIe 4.0 ($617.120), $291.870 menos sin impacto en FPS."
-    },
-    {
-      "type": "table",
-      "id": "arte-fps",
-      "tag": "Estado del arte · rendimiento medido",
-      "title": "Benchmarks en 4K",
-      "subtitle": "FPS promedio y 1 % low con RTX 5090, RTX 4090 y RTX 5080.",
-      "headers": [
-        "Prueba",
-        "RTX 5090",
-        "RTX 4090",
-        "RTX 5080"
-      ],
-      "rows": [
-        [
-          "Media de 15 juegos en 4K",
-          "151",
-          "112",
-          "101"
-        ],
-        [
-          "Cyberpunk 2077 4K RT ultra, reescalado calidad",
-          "80 / 64",
-          "64 / 53",
-          "50 / 41"
-        ],
-        [
-          "Black Myth Wukong 4K very high RT",
-          "62 / 50",
-          "44 / 36",
-          "39 / 29"
-        ],
-        [
-          "Spider-Man Remastered 4K RT",
-          "128",
-          "128",
-          "128"
-        ],
-        [
-          "Alan Wake 2 1440p RT alto",
-          "105 / 89",
-          "89 / 78",
-          "67 / 58"
-        ],
-        [
-          "3DMark DLSS 4K rendimiento + FG",
-          "244,85",
-          "171,13",
-          "166,95"
-        ],
-        [
-          "Doom The Dark Ages 4K: nativo / DLSS calidad + FG x4 / DLSS rendimiento x4",
-          "",
-          "",
-          "86 / 139 / 157 a 170"
-        ]
-      ]
-    },
-    {
-      "type": "table",
       "tone": "dark",
       "id": "upgrade",
       "tag": "Camino de actualización",
       "title": "¿Hasta dónde se puede hacer upgrade en el futuro?",
-      "subtitle": "AM4 con DDR4 es la entrada más barata, pero el procesador tiene techo y la memoria DDR4 ya no recibe nuevos productos. AM5 con DDR5 tiene actualización de procesador confirmada por AMD hasta 2027 o más, por eso las gamas media, alta y el estado del arte comparten socket y escalan sin cambiar placa ni memoria.",
+      "subtitle": "AM4 con DDR4 es la entrada más barata, pero el procesador tiene techo y la memoria DDR4 ya no recibe nuevos productos. AM5 con DDR5 tiene actualización de procesador confirmada por AMD hasta 2027 o más, por eso las gamas media y alta comparten socket y escalan sin cambiar placa ni memoria.",
       "headers": [
         "Equipo",
         "Siguiente tarjeta de video",
@@ -935,13 +784,6 @@
           "Ryzen 7 9850X3D ($584.155) o Ryzen 9 9950X3D ($779.900) para trabajo y juego.",
           "Kit de 2 x 32 GB ($1.399.990) para 64 GB; los cuatro zócalos admiten combinarlo con los módulos actuales a menor frecuencia.",
           "Nada; la placa cubre GPU y SSD de próxima generación."
-        ],
-        [
-          "**Estado del arte** (AM5, X870E)",
-          "Próxima generación Nvidia o AMD por PCIe 5.0, con la fuente de 1.200 W ya dimensionada.",
-          "Cualquier Ryzen AM5 futuro (Zen 6) con actualización de BIOS.",
-          "96 GB (2 x 48) o 128 GB (4 x 32) para trabajo profesional.",
-          "Nada; cuatro M.2 (uno Gen5), USB4 y WiFi 7 ya incluidos."
         ]
       ],
       "note": "**Orden de actualización recomendado:** primero la tarjeta de video (explica 70 % a 80 % de los FPS), después el procesador, luego RAM y almacenamiento, y al final placa y fuente. Al cambiar de tarjeta conviene revisar el largo máximo del gabinete (todos los elegidos admiten tarjetas de 360 mm o más) y la potencia de la fuente."
@@ -951,33 +793,29 @@
       "tone": "light",
       "id": "comparativa",
       "tag": "Comparativa",
-      "title": "Las cuatro opciones lado a lado",
+      "title": "Las tres opciones lado a lado",
       "headers": [
         "",
         "Entrada",
         "Media",
-        "Alta",
-        "Estado del arte"
+        "Alta"
       ],
       "rows": [
         [
           "Total torre",
           "$942.380",
           "$1.641.640",
-          "$2.754.640",
-          "$11.371.333"
+          "$2.754.640"
         ],
         [
           "WoW Forever",
           "Más de 100 FPS en calidad media en 1080p (estimado)",
           "124 a 147 FPS al máximo en 1080p (estimado)",
-          "145 FPS al máximo en 1440p (medido)",
-          "Sobre 132 FPS al máximo en 4K"
+          "145 FPS al máximo en 1440p (medido)"
         ],
         [
           "Plataforma",
           "AM4, DDR4",
-          "AM5, DDR5",
           "AM5, DDR5",
           "AM5, DDR5"
         ],
@@ -985,29 +823,25 @@
           "Memoria de video",
           "8 GB",
           "12 GB",
-          "16 GB",
-          "32 GB"
+          "16 GB"
         ],
         [
           "RAM",
           "16 GB",
           "16 GB",
-          "32 GB",
-          "48 GB"
+          "32 GB"
         ],
         [
           "Fuente",
           "650 W Gold",
           "750 W Gold",
-          "850 W Gold",
-          "1200 W Platinum"
+          "850 W Gold"
         ],
         [
           "Upgrade futuro",
           "Hasta Ryzen 5800X3D y GPU de hasta 250 W",
           "Cualquier Ryzen 7000/9000 y GPU hasta 300 W",
-          "Cualquier Ryzen 9000 y GPU hasta 360 W",
-          "Completo"
+          "Cualquier Ryzen 9000 y GPU hasta 360 W"
         ]
       ]
     },
