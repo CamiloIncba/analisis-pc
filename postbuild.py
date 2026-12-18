@@ -2,7 +2,7 @@
 - "Para tener en cuenta" pasa a ser un parrafo y una fila dentro del Resumen (no una seccion aparte).
 - Los enlaces internos de las galerias abren en la misma pestaña.
 - Cantidades de FPS en verde y columnas numericas de las tablas de rendimiento en verde.
-- Sin logos de marca ni texto de pie.
+- Sin logos de marca; el pie queda como franja sin texto.
 - Sin difuminados ni degradados (manchas, vidrio, titulo en degrade): colores planos.
 Uso: python postbuild.py index.html
 """
@@ -33,7 +33,8 @@ CSS_PLANO = (
     ".section.dark .card,.section.dark .side-card,.topbar{backdrop-filter:none;-webkit-backdrop-filter:none}"
     ".card-icon,.section.dark .card-icon{background:rgba(var(--primary-rgb),.14)}"
     ".card::before{background:var(--primary)}"
-    "#progress{background:var(--primary)}")
+    "#progress{background:var(--primary)}"
+    ".footer-legal:empty{min-height:62px;box-sizing:border-box}")
 
 JS = r"""
 (function(){
@@ -81,6 +82,8 @@ s = re.sub(r'<p[^>]*>\[\[VIDEO:([A-Za-z0-9_-]+)\]\]</p>',
 s = re.sub(r'<img class="(?:topbar|cover|toc)-logo[^>]*>', '', s)
 s = re.sub(r'\s*<div class="toc-brand">\s*</div>', '', s)
 s = re.sub(r'\s*<div class="footer-legal">.*?</div>', '', s, flags=re.S)
+# el pie se mantiene como franja, sin texto
+s = s.replace("</main>", '<div class="footer-legal"></div>\n\n</main>', 1)
 for logo in ("incba-logo-light.png", "incba-logo-dark.png"):
     ruta = os.path.join(os.path.dirname(os.path.abspath(p)), "assets", logo)
     if os.path.exists(ruta):
