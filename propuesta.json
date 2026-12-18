@@ -56,48 +56,9 @@
         }
       ],
       "quote": {
-        "text": "La tarjeta de video es la que hace casi todo el trabajo: de ella salen 7 u 8 de cada 10 cuadros por segundo. El procesador importa cuando se juega en 1080p; en 1440p y 4K ya casi no se nota.",
+        "text": "La tarjeta de video explica entre el 70 % y el 80 % de los FPS. El procesador marca diferencia en 1080p; en 1440p y 4K deja de ser el cuello de botella.",
         "who": "Con esta regla se ordenaron las tres opciones"
       }
-    },
-    {
-      "type": "cards",
-      "id": "glosario",
-      "tag": "Para leer este análisis",
-      "title": "Seis conceptos y nada más",
-      "columns": 3,
-      "cards": [
-        {
-          "icon": "🎞️",
-          "title": "FPS",
-          "desc": "Cuadros por segundo. Más FPS es más fluidez. Con 60 FPS se juega bien; 144 FPS se nota en juegos rápidos."
-        },
-        {
-          "icon": "🎮",
-          "title": "Tarjeta de video (GPU)",
-          "desc": "La pieza que dibuja el juego. Es la que más FPS entrega y la más cara del equipo."
-        },
-        {
-          "icon": "🧠",
-          "title": "Procesador (CPU)",
-          "desc": "Calcula la lógica del juego. En WoW manda en ciudades y raids con mucha gente."
-        },
-        {
-          "icon": "🖥️",
-          "title": "Resolución",
-          "desc": "1080p es el estándar. 1440p y 4K se ven más nítidos y exigen una GPU más cara."
-        },
-        {
-          "icon": "💾",
-          "title": "RAM y SSD",
-          "desc": "La RAM es la memoria de trabajo; 16 GB alcanzan en 2026. El SSD guarda los juegos; 1 TB es el mínimo cómodo."
-        },
-        {
-          "icon": "🔌",
-          "title": "Fuente y plataforma",
-          "desc": "La fuente alimenta todo; se elige con margen. La plataforma (socket AM4 o AM5) define qué piezas se pueden cambiar después."
-        }
-      ]
     },
     {
       "type": "cards",
@@ -410,7 +371,7 @@
       "id": "entrada-fps",
       "tag": "Gama de entrada · rendimiento medido",
       "title": "Benchmarks con Ryzen 5 5500 y RX 9050",
-      "subtitle": "1080p, calidad máxima, FSR calidad con generación de frames y trazado de rayos activo. FPS promedio y 1 % low (los peores momentos). Las dos últimas filas se midieron con la RX 7600, que rinde a la par de la RX 9050 en el resto de las pruebas.",
+      "subtitle": "1080p, calidad máxima, FSR calidad con generación de frames y trazado de rayos activo. FPS promedio y 1 % low. Las dos últimas filas se midieron con la RX 7600, que rinde a la par de la RX 9050 en el resto de las pruebas.",
       "headers": [
         "Juego",
         "FPS promedio",
